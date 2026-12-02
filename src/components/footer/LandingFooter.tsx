@@ -63,16 +63,24 @@ export const LandingFooter: React.FC = () => {
               Contact
             </p>
             <div className="space-y-1.5 sm:space-y-2 text-[18px] text-[#6B635E] font-dm-sans">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-start gap-2.5">
                 <span className="text-[#B58A4A] shrink-0">
                   <PhoneIcon />
                 </span>
-                <a
-                  href={`tel:${String(Array.isArray(landingPageData.contact.phone) ? landingPageData.contact.phone[0] : landingPageData.contact.phone).replace(/[\s-]/g, "")}`}
-                  className="hover:text-[#30402A] transition-colors"
-                >
-                  Call: {Array.isArray(landingPageData.contact.phone) ? landingPageData.contact.phone[0] : landingPageData.contact.phone}
-                </a>
+                <div className="flex flex-wrap gap-x-1">
+                  <span>Call:</span>
+                  {contact.phone.map((phone, index) => (
+                    <span key={phone} className="whitespace-nowrap">
+                      <a
+                        href={`tel:${phone.replace(/[\s-]/g, "")}`}
+                        className="hover:text-[#30402A] transition-colors"
+                      >
+                        {phone.trim()}
+                      </a>
+                      {index < contact.phone.length - 1 ? "," : null}
+                    </span>
+                  ))}
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="text-[#B58A4A] shrink-0">
