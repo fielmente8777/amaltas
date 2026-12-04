@@ -211,7 +211,7 @@ export const landingPageData = {
       },
       {
         q: "How do I confirm a booking?",
-        a: "You can submit an enquiry form here or click 'Book Now' / contact our team directly via WhatsApp or Phone at +91 88688 88494.",
+        a: "You can submit an enquiry form here or click 'Book Now' / contact our team directly via WhatsApp or Phone at +91 92582 34040.",
       },
     ],
   },
@@ -262,7 +262,7 @@ export const landingPageData = {
   contact: {
     location:
       "Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand",
-    phone: "+91 92582 14866",
+    phone: "+91 92582 34040",
     email: "demo@gmail.com",
     copyright: "© 2026 AMALTAS. All rights reserved. Powered by Fielmente",
   },

@@ -9,15 +9,15 @@ Thank you!`);
 export const contact = {
   email: "amaltasbythejunglediaries@gmail.com",
   mapUrl: "",
-  phone: ["+919258214866 ","+919258234040"],
+  phone: ["+91 92582 34040"],
   address: "Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand",
   addressLink: "",
   socialMedia: {
     facebook: "https://www.facebook.com",
     instagram: "https://www.instagram.com/",
   },
-  callCta: `tel:+919258214866`,
-  WhatsappCta: `https://wa.me/+919258214866?text=${enCodeText}`,
+  callCta: `tel:+919258234040`,
+  WhatsappCta: `https://wa.me/919258234040?text=${enCodeText}`,
   formDomain: "Amaltas",
   formHid: "",
 };
