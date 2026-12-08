@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
@@ -16,121 +16,43 @@ const guestReviews = landingPageData.reviews.testimonials.map((review) => ({
 }));
 const loopReviews = [...guestReviews, ...guestReviews];
 
-const COLLAPSED_QUOTE_CHARS = 114;
-
-function splitQuotePreview(quote: string): {
-  head: string;
-  tail: string;
-  isTruncated: boolean;
-} {
-  const normalized = quote.replace(/\s+/g, " ").trim();
-  if (normalized.length <= COLLAPSED_QUOTE_CHARS) {
-    return { head: normalized, tail: "", isTruncated: false };
-  }
-
-  const slice = normalized.slice(0, COLLAPSED_QUOTE_CHARS);
-  const lastSpace = slice.lastIndexOf(" ");
-  const splitIndex = lastSpace > 60 ? lastSpace : COLLAPSED_QUOTE_CHARS;
-  const rawHead = normalized.slice(0, splitIndex);
-  const head = rawHead.replace(/[,.;:!\s]+$/, "");
-  const tail = normalized.slice(head.length);
-
-  return {
-    head,
-    tail,
-    isTruncated: tail.trim().length > 0,
-  };
-}
-
-function ReviewQuote({
-  id,
-  quote,
-  isExpanded,
-  onToggle,
-}: {
-  id: string;
-  quote: string;
-  isExpanded: boolean;
-  onToggle: () => void;
-}) {
-  const boxRef = useRef<HTMLDivElement | null>(null);
-  const { head, tail, isTruncated } = splitQuotePreview(quote);
-
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el || !el.style.maxHeight) return;
-
-    const frame = requestAnimationFrame(() => {
-      el.style.maxHeight = `${el.scrollHeight}px`;
-    });
-
-    const handleTransitionEnd = (event: TransitionEvent) => {
-      if (event.propertyName === "max-height") {
-        el.style.maxHeight = "";
-      }
-    };
-
-    el.addEventListener("transitionend", handleTransitionEnd);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("transitionend", handleTransitionEnd);
-    };
-  }, [isExpanded]);
-
-  const handleToggle = () => {
-    const el = boxRef.current;
-    if (el) {
-      el.style.maxHeight = `${el.offsetHeight}px`;
-    }
-    onToggle();
-  };
-
+function GoogleWordmark({ compact = false }: { compact?: boolean }) {
   return (
-    <div
-      ref={boxRef}
-      className="overflow-hidden transition-[max-height] duration-300 ease-in-out"
-    >
-      <blockquote
-        id={id}
-        className="mt-1 font-dm-sans text-[16px] leading-relaxed text-[#374238]"
+    <span className="inline-flex items-center gap-1.5">
+      <svg
+        width={compact ? 14 : 16}
+        height={compact ? 14 : 16}
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="shrink-0"
       >
-        {head}
-        {isTruncated && (
-          <>
-            {isExpanded ? (
-              <span className="review-tail-reveal">{tail} </span>
-            ) : (
-              "... "
-            )}
-            <button
-              type="button"
-              aria-expanded={isExpanded}
-              aria-controls={id}
-              onClick={handleToggle}
-              className="ml-1 inline cursor-pointer text-sm font-semibold uppercase tracking-wider text-[#1E3824] underline underline-offset-4 transition-colors duration-200 hover:text-[#8F6226]"
-            >
-              {isExpanded ? "READ LESS" : "READ MORE"}
-            </button>
-          </>
-        )}
-      </blockquote>
-    </div>
+        <path
+          fill="#4285F4"
+          d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+        />
+        <path
+          fill="#34A853"
+          d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+        />
+        <path
+          fill="#EA4335"
+          d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+        />
+      </svg>
+      <span className={`font-sans font-semibold text-[#131C15] ${compact ? "text-xs" : "text-sm"}`}>
+        Google
+      </span>
+    </span>
   );
 }
 
 export function Reviews() {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [expandedAuthor, setExpandedAuthor] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!swiper?.autoplay) return;
-    if (expandedAuthor) {
-      swiper.autoplay.stop();
-    } else {
-      swiper.autoplay.start();
-    }
-  }, [swiper, expandedAuthor]);
 
   return (
     <Section
@@ -140,28 +62,26 @@ export function Reviews() {
     >
       <Container>
         <div className="mb-8 border-b border-[#2E3E31] pb-6 sm:mb-10">
-          <p className="mb-2 font-dm-sans text-sm font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
+          <p className="mb-4 font-sans text-sm font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
             {landingPageData.reviews.tag}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="heading-h2 !text-2xl text-[#FAF6EE] sm:!text-[36px] sm:!leading-[44px]">
+            <h2 className="heading-h2 text-[#FAF6EE]">
               {landingPageData.reviews.heading}
             </h2>
-            <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-[#E8BD3A]/30 bg-[#1B281E] px-4 py-2 text-[#FAF6EE] shadow-sm">
-              <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={90} height={29} className="h-7 w-[90px] object-contain" />
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className="font-dm-sans text-sm font-semibold text-[#FAF6EE]">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-3 rounded-2xl border border-[#E8BD3A]/30 bg-[#1B281E] px-4 py-2 text-[#FAF6EE] shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-2.5 py-1">
+                <GoogleWordmark compact />
+                <span className="font-sans text-xs font-semibold text-[#131C15]">4.4</span>
+                <FaStar size={11} className="text-[#E8BD3A]" aria-hidden="true" />
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-2.5 py-1">
+                <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={68} height={22} className="h-5 w-[68px] object-contain" />
+                <span className="font-sans text-xs font-semibold text-[#131C15]">
                   {Number.parseFloat(landingPageData.reviews.rating).toFixed(1)}
                 </span>
-                <div className="flex gap-0.5 text-[#E8BD3A]" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <FaStar key={i} size={12} />
-                  ))}
-                </div>
-                <span className="font-dm-sans text-xs text-[#C9D1C8]">
-                  {landingPageData.reviews.badge}
-                </span>
-              </div>
+                <FaStar size={11} className="text-[#E8BD3A]" aria-hidden="true" />
+              </span>
             </div>
           </div>
         </div>
@@ -190,7 +110,6 @@ export function Reviews() {
         >
           {loopReviews.map((review, idx) => {
             const initial = review.author.trim().charAt(0).toUpperCase() || "G";
-            const isExpanded = expandedAuthor === review.author;
             return (
               <SwiperSlide key={`${review.author}-${idx}`} className="!h-auto py-2">
                 <figure className="review-card group flex h-full min-h-[270px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-6 text-[#131C15] shadow-md transition-transform duration-300 motion-safe:hover:-translate-y-1">
@@ -216,14 +135,12 @@ export function Reviews() {
                     &ldquo;
                   </span>
 
-                  <ReviewQuote
+                  <blockquote
                     id={`review-${idx}`}
-                    quote={review.quote}
-                    isExpanded={isExpanded}
-                    onToggle={() =>
-                      setExpandedAuthor(isExpanded ? null : review.author)
-                    }
-                  />
+                    className="mt-1 font-sans text-base leading-relaxed text-[#374238]"
+                  >
+                    {review.quote}
+                  </blockquote>
 
                   <div className="grow" />
 
@@ -245,8 +162,12 @@ export function Reviews() {
                       </div>
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-[#131C15]/15 bg-white px-2.5 py-1">
-                      <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={64} height={20} className="h-5 w-16 object-contain" />
+                    <span className="inline-flex shrink-0 items-center">
+                      {review.source === "Google" ? (
+                        <GoogleWordmark compact />
+                      ) : (
+                        <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={64} height={20} className="h-5 w-16 object-contain" />
+                      )}
                     </span>
                   </figcaption>
                 </figure>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Autoplay } from "swiper/modules";
@@ -12,6 +12,32 @@ import { BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/effect-coverflow";
+
+function GallerySlideImage({ src, alt }: { src: string; alt: string }) {
+  const [isPortrait, setIsPortrait] = useState(false);
+
+  const checkOrientation = useCallback((img: HTMLImageElement | null) => {
+    if (img && img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth) {
+      setIsPortrait(true);
+    }
+  }, []);
+
+  return (
+    <Image
+      ref={checkOrientation}
+      src={src}
+      alt={alt}
+      fill
+      loading="eager"
+      sizes="(max-width: 767px) 100vw, 720px"
+      onLoad={(e) => checkOrientation(e.currentTarget)}
+      className={`rounded-2xl ${
+        isPortrait ? "object-contain" : "object-cover"
+      } transition-transform duration-700 ease-out group-hover/slide:scale-105`}
+      draggable={false}
+    />
+  );
+}
 
 export function Gallery() {
   const data = landingPageData.gallery;
@@ -27,13 +53,13 @@ export function Gallery() {
     >
       <Container>
         <div className="mb-7 text-center sm:mb-9">
-          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#8F6226]">
+          <p className="mb-4 font-sans text-sm uppercase font-medium tracking-[2.3px] text-[#8F6226]">
             {data.tag}
           </p>
-          <h2 className="heading-h2 !text-2xl text-[#1E3824] sm:!text-[32px] sm:!leading-10">
+          <h2 className="heading-h2 text-[#1E3824]">
             {data.heading}
           </h2>
-          <p className="mt-3 font-manrope text-base text-[#374238]">
+          <p className="mt-3 font-sans text-base leading-relaxed text-[#374238]">
             {data.subtext}
           </p>
         </div>
@@ -69,15 +95,10 @@ export function Gallery() {
                 key={src}
                 className="flex items-center justify-center"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-lg [transform:translateZ(0)] group/slide">
-                  <Image
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-black shadow-lg [transform:translateZ(0)] group/slide">
+                  <GallerySlideImage
                     src={src}
                     alt={`Amaltas Gallery ${index + 1}`}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 767px) 100vw, 720px"
-                    className="rounded-2xl object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
-                    draggable={false}
                   />
                 </div>
               </SwiperSlide>

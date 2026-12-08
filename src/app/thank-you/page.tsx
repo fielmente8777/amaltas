@@ -7,7 +7,7 @@ export default function ThankYou() {
     <main className="background-color-1">
       <SectionWithContainer>
         <div className="flex flex-col gap-6 items-center justify-center">
-          <div className="max-w-sm w-full relative aspect-4/2 bg-background rounded-md">
+          <div className="max-w-sm w-full relative aspect-4/2 bg-background rounded-2xl overflow-hidden">
             <Image
               src="/logo.png"
               alt="Image"
@@ -15,7 +15,7 @@ export default function ThankYou() {
               sizes="100vw"
               priority
               loading="eager"
-              className="object-contain p-2"
+              className="object-contain p-2 transition-transform duration-700 ease-out hover:scale-105"
             />
           </div>
           <p className="">THANK YOU FOR SUBMITTING</p>
@@ -25,7 +25,7 @@ export default function ThankYou() {
           <LinkButton
             href="/"
             label="Back to Home"
-            className="w-fit mx-auto rounded-full"
+            className="w-fit mx-auto rounded-2xl"
           />
         </div>
       </SectionWithContainer>

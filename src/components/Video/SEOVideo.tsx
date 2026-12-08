@@ -25,7 +25,7 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
   controls = false,
 
   pauseOnScroll = true,
-  threshold = 0.35,
+  threshold = 0.05,
   onReady,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -62,10 +62,6 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
       video.play().catch(() => {});
     } else {
       video.pause();
-      if (video.src) {
-        video.removeAttribute("src");
-        video.load();
-      }
     }
   }, [isVisible, pauseOnScroll, autoPlay, src]);
   useEffect(() => {
@@ -83,7 +79,7 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
         playsInline
         preload="metadata"
         controlsList="nodownload"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover/video:scale-105"
       />
     </div>
   );

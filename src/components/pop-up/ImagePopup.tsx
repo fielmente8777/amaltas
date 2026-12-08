@@ -128,7 +128,7 @@ const ImagePopup = () => {
 
           {/* Image Container */}
           <div
-            className="relative w-full h-full max-w-6xl rounded-xl sm:rounded-2xl overflow-hidden
+            className="group/popup-img relative w-full h-full max-w-6xl rounded-2xl overflow-hidden
               shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -139,7 +139,7 @@ const ImagePopup = () => {
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 80vw"
                 priority
-                className="object-contain"
+                className="object-contain transition-transform duration-700 ease-out group-hover/popup-img:scale-105"
               />
             )}
           </div>
@@ -177,9 +177,9 @@ const ImagePopup = () => {
                 onClick={() => setImageCurrentIndex(index)}
                 aria-label={`View image ${index + 1}`}
                 aria-current={imageCurrentIndex === index ? "true" : undefined}
-                className={`relative shrink-0
+                className={`group/thumb relative shrink-0
                   w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20
-                  rounded-lg sm:rounded-xl overflow-hidden border-2
+                  rounded-2xl overflow-hidden border-2
                   transition-all duration-200 touch-manipulation
                   ${
                     imageCurrentIndex === index
@@ -196,7 +196,7 @@ const ImagePopup = () => {
                   alt={`Thumbnail ${index + 1}`}
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out group-hover/thumb:scale-105"
                 />
               </button>
             ))}

@@ -22,15 +22,17 @@ export const Faqs: React.FC = () => {
       <div className="max_width">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-start">
           {/* Left Column: Heading & CTAs */}
-          <div className="lg:col-span-5 space-y-3 sm:space-y-6">
-            <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#8F6226] font-medium font-dm-sans">
-              {landingPageData.faqs.tag}
-            </p>
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-4">
+              <p className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
+                {landingPageData.faqs.tag}
+              </p>
 
-            <h2
-              className="heading-h2 font-varela text-2xl sm:text-3xl lg:text-[40px] text-[#131C15] leading-tight max-w-full lg:max-w-[520px]"
-              dangerouslySetInnerHTML={{ __html: landingPageData.faqs.heading }}
-            />
+              <h2
+                className="heading-h2 text-[#131C15] max-w-full lg:max-w-[520px]"
+                dangerouslySetInnerHTML={{ __html: landingPageData.faqs.heading }}
+              />
+            </div>
 
             {/* Desktop CTAs on Left Column */}
             <SectionActionButtons section="FAQs" className="hidden lg:flex pt-1 sm:pt-4" />
@@ -49,7 +51,7 @@ export const Faqs: React.FC = () => {
                       className="w-full py-3.5 sm:py-4 lg:py-5 flex items-center justify-between gap-3 sm:gap-6 text-left cursor-pointer transition-none"
                       aria-expanded={isOpen}
                     >
-                      <span className="font-varela text-lg sm:text-[24px] leading-snug font-normal text-[#131C15]">
+                      <span className="font-display text-xl sm:text-2xl leading-snug font-normal text-[#131C15]">
                         {item.q}
                       </span>
 
@@ -64,7 +66,7 @@ export const Faqs: React.FC = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pb-3.5 sm:pb-5 pr-2 sm:pr-4 text-base text-[#374238] font-manrope font-normal leading-relaxed">
+                        <p className="pb-3.5 sm:pb-5 pr-2 sm:pr-4 text-base text-[#374238] font-sans font-normal leading-relaxed">
                           {item.a}
                         </p>
                       </div>

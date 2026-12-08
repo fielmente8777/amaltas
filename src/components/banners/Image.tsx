@@ -25,7 +25,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
     <Section
       defaultPadding={false}
       reveal={false}
-      className="relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden"
+      className="group/banner relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden"
     >
       {/* BACKGROUND IMAGE SLIDER WITH AUTOPLAY */}
       <SwiperCarousel
@@ -46,15 +46,14 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
         className="absolute inset-0 w-full h-full"
         swiperSlideClassName="h-full"
         renderSlide={(image) => (
-          <div className="relative w-full h-full">
+          <div className="relative w-full h-full overflow-hidden">
             <Image
               src={image}
               alt="Amaltas Hero"
               fill
               priority
-              className="object-cover"
+              className="object-cover transition-transform duration-700 ease-out group-hover/banner:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-[#131C15]/90" />
           </div>
         )}
       />
@@ -62,7 +61,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       {/* OVERLAY & TEXT CONTENT */}
       <div className="absolute inset-0 z-20 flex items-center pb-16 pt-28 pointer-events-none">
         <Container>
-          <div className="space-y-3 w-full text-center max-w-4xl mx-auto">
+          <div className="space-y-4 w-full text-center max-w-4xl mx-auto">
             {/* TAG BADGE */}
             <p className="flex items-center justify-center w-fit mx-auto max-w-full min-h-[34px] px-3 sm:px-4 bg-white/10 backdrop-blur-[12px] border border-white/20 rounded-full text-xs text-white uppercase tracking-[1px] sm:tracking-[2.3px] font-dm-sans font-semibold text-center">
               {hero.tag}
@@ -70,10 +69,10 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
 
             {/* HERO TITLE */}
             <h1
-              className="font-display text-3xl sm:text-5xl lg:text-[56px] text-white leading-tight lg:leading-[64px] tracking-normal"
+              className="heading-h1 text-white"
               dangerouslySetInnerHTML={{ __html: hero.title }}
             />
-            <p className="text-base sm:text-lg leading-relaxed text-white font-dm-sans max-w-2xl mx-auto">{hero.description}</p>
+            <p className="text-base leading-relaxed text-white font-sans max-w-2xl mx-auto">{hero.description}</p>
           </div>
         </Container>
       </div>
@@ -88,9 +87,16 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
               onClick={() => swiperRef.current?.slideToLoop(index)}
               aria-label={`Go to slide ${index + 1}`}
               aria-current={activeIndex === index ? "true" : undefined}
-              className={`flex cursor-pointer items-center justify-center p-1.5 transition-all duration-300 ${activeIndex === index ? "opacity-100 scale-125" : "opacity-45 hover:opacity-85 scale-100"}`}
+              className="flex cursor-pointer items-center justify-center p-1"
             >
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-white drop-shadow-sm" />
+              <span
+                aria-hidden="true"
+                className={`block h-2.5 rounded-full transition-all duration-300 drop-shadow-sm ${
+                  activeIndex === index
+                    ? "w-7 bg-white"
+                    : "w-2.5 bg-white/55 hover:bg-white/85"
+                }`}
+              />
             </button>
           ))}
         </div>

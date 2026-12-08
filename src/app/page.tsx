@@ -38,13 +38,13 @@ export default function LandingPage() {
 
         {/* Remaining Landing Page Sections */}
         <About />
+        <Gallery />
         <Room />
         <Experience />
         <Dining />
-        <Gallery />
         <Location />
-        <Faqs />
         <Reviews />
+        <Faqs />
         <LandingFooter />
       </main>
   );
