@@ -16,19 +16,19 @@ export const Experience: React.FC = () => {
   const [swiperInstance, setSwiperInstance] = React.useState<SwiperType | null>(null);
 
   return (
-    <Section className="w-full bg-[#EEEEDC] py-8 sm:py-12 md:py-20 border-b border-[#D6D2C7]">
+    <Section className="w-full bg-[#EADCC0] py-8 sm:py-12 md:py-20 border-b border-[#BBAF98]">
       {/* Section Header */}
       <div className="text-center space-y-3 sm:space-y-4 md:space-y-6 max-w-3xl mx-auto px-4 sm:px-6 mb-4 sm:mb-8 md:mb-12">
-        <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#B58A4A] font-medium font-dm-sans">
+        <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#8F6226] font-medium font-dm-sans">
           {landingPageData.experience.tag}
         </p>
-        <h2 className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#30402A] leading-tight">
+        <h2 className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#131C15] leading-tight">
           {landingPageData.experience.heading}
         </h2>
       </div>
 
       {/* EDGE-TO-EDGE EXPERIENCE CAROUSEL */}
-      <div className="relative w-full overflow-hidden">
+      <div className="max_width relative overflow-hidden">
         <SwiperCarousel
           data={landingPageData.experience.cards}
           modules={[Navigation, Autoplay]}
@@ -100,7 +100,9 @@ export const Experience: React.FC = () => {
       </div>
 
       {/* Global Section CTAs */}
-      <SectionActionButtons section="Experiences" className="justify-center pt-5 sm:pt-10 px-4 sm:px-6" />
+      <div className="flex justify-center pt-5 sm:pt-10 px-4 sm:px-6">
+        <SectionActionButtons section="Experiences" />
+      </div>
     </Section>
   );
 };

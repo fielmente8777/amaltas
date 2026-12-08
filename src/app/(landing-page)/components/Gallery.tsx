@@ -1,121 +1,115 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { landingPageData } from "./pagedata";
-import { BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
-import SectionActionButtons from "@/src/components/buttons/SectionActionButtons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
-
-// Swiper styles
+import { landingPageData } from "./pagedata";
+import { Container, Section } from "@/src/components/sectionComponants";
+import SectionActionButtons from "@/src/components/buttons/SectionActionButtons";
+import { BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/effect-coverflow";
-import { Section } from "@/src/components/sectionComponants";
 
-export const Gallery: React.FC = () => {
+export function Gallery() {
+  const data = landingPageData.gallery;
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
 
-  const images = landingPageData.gallery.images;
+  if (!data.images.length) return null;
 
   return (
-    <Section className="w-full bg-[#EEEEDC] py-8 sm:py-12 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 border-b border-[#D6D2C7] overflow-hidden">
-      <div className="max-w-[1320px] mx-auto space-y-4 sm:space-y-8 md:space-y-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto flex flex-col items-center">
-          <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#B58A4A] font-medium font-dm-sans mb-[12px]">
-            {landingPageData.gallery.tag}
+    <Section
+      id="gallery"
+      defaultPadding={false}
+      className="overflow-hidden border-b border-sand-border bg-[#EADCC0] py-10 sm:py-14"
+    >
+      <Container>
+        <div className="mb-7 text-center sm:mb-9">
+          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#8F6226]">
+            {data.tag}
           </p>
-          <h2 className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#30402A] mb-[16px]">
-            {landingPageData.gallery.heading}
+          <h2 className="heading-h2 !text-2xl text-[#1E3824] sm:!text-[32px] sm:!leading-10">
+            {data.heading}
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#5F6764] font-manrope">
-            {landingPageData.gallery.subtext}
+          <p className="mt-3 font-manrope text-base text-[#374238]">
+            {data.subtext}
           </p>
         </div>
-
-        {/* SWIPER SLIDER */}
-        <div className="relative w-full max-w-full overflow-hidden mx-auto py-2 sm:py-4">
+        <div className="gallery-carousel">
           <Swiper
             modules={[EffectCoverflow, Navigation, Autoplay]}
-            onSwiper={(swiper) => setSwiperInstance(swiper)}
+            onSwiper={setSwiperInstance}
             effect="coverflow"
-            grabCursor={true}
-            centeredSlides={true}
-            loop={true}
+            grabCursor
+            centeredSlides
+            loop={data.images.length >= 4}
             speed={800}
+            preventInteractionOnTransition
             coverflowEffect={{
               rotate: 0,
-              stretch: 20,
-              depth: 300,
-              modifier: 2.5,
+              stretch: "24%",
+              depth: 260,
+              modifier: 2.2,
               slideShadows: false,
             }}
             slidesPerView={1}
             breakpoints={{
-              0: {
-                slidesPerView: 1,
-                spaceBetween: 0,
-              },
-              640: {
-                slidesPerView: 1.2,
-                spaceBetween: 10,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-              },
-              1024: {
-                slidesPerView: 2,
-                spaceBetween: 24,
-              },
+              0: { slidesPerView: 1, spaceBetween: 0 },
+              640: { slidesPerView: 1.15, spaceBetween: 10 },
+              768: { slidesPerView: 1.35, spaceBetween: 20 },
+              1024: { slidesPerView: 1.38, spaceBetween: 24 },
             }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
-            className="w-full !overflow-hidden"
+            className="w-full !overflow-visible"
           >
-
-            
-            {images.map((src, index) => (
-              <SwiperSlide key={index} className="flex justify-center items-center">
-                <div className="w-full  relative aspect-[4/2] overflow-hidden rounded-[8px] shadow-lg">
+            {data.images.map((src, index) => (
+              <SwiperSlide
+                key={src}
+                className="flex items-center justify-center"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-lg [transform:translateZ(0)] group/slide">
                   <Image
                     src={src}
                     alt={`Amaltas Gallery ${index + 1}`}
                     fill
-                    className="object-cover rounded-[8px]"
-                    sizes="(max-width: 768px) 100vw, 808px"
+                    loading="eager"
+                    sizes="(max-width: 767px) 100vw, 720px"
+                    className="rounded-2xl object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
+                    draggable={false}
                   />
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
-
-          {/* Arrow Buttons positioned on the sides of the middle image */}
-          <button
-            type="button"
-            onClick={() => swiperInstance?.slidePrev()}
-            aria-label="Previous gallery image"
-            className="absolute left-1.5 sm:left-[10%] md:left-[26.5%] lg:left-[27%] top-1/2 -translate-y-1/2 z-30 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-[0.8] sm:scale-100"
-          >
-            <BtnPrevIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => swiperInstance?.slideNext()}
-            aria-label="Next gallery image"
-            className="absolute right-1.5 sm:right-[10%] md:right-[26.5%] lg:right-[27%] top-1/2 -translate-y-1/2 z-30 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-[0.8] sm:scale-100"
-          >
-            <BtnNextIcon />
-          </button>
+          {data.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => swiperInstance?.slidePrev()}
+                aria-label="Previous gallery photo"
+                className="gallery-control gallery-control--prev drop-shadow-md"
+              >
+                <BtnPrevIcon />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperInstance?.slideNext()}
+                aria-label="Next gallery photo"
+                className="gallery-control gallery-control--next drop-shadow-md"
+              >
+                <BtnNextIcon />
+              </button>
+            </>
+          )}
         </div>
-
-        {/* SECTION CTAS DIRECTLY BELOW CAROUSEL */}
-        <SectionActionButtons section="Gallery" className="justify-center pt-1 sm:pt-4" />
-      </div>
+        <div className="mt-7 flex justify-center sm:mt-8">
+          <SectionActionButtons section="Gallery" />
+        </div>
+      </Container>
     </Section>
   );
-};
+}
 
 export default Gallery;

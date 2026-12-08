@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Form1 from "@/src/components/forms/Form1";
+import BookingFormCard from "@/src/components/forms/BookingFormCard";
 import { landingPageData } from "@/src/app/(landing-page)/components/pagedata";
 import { FooterLocationIcon, PhoneIcon, EmailIcon } from "@/src/utils/icons";
 import { contact } from "@/src/utils/constent";
@@ -11,25 +11,21 @@ export const LandingFooter: React.FC = () => {
   return (
     <footer className="w-full font-sans max_screen_width">
       {/* Dark Green Booking Form Banner Strip Above Footer */}
-      <div id="booking-form" className="w-full bg-[#30402A] py-8 sm:py-10 md:py-16 px-4 sm:px-6 md:px-12 border-b border-[#B58A4A]/30">
-        <div className="max-w-6xl mx-auto text-center space-y-3 sm:space-y-6">
+      <div id="booking-form" className="w-full bg-[#131C15] py-8 sm:py-10 md:py-16 border-b border-[#E8BD3A]/30">
+        <div className="max_width text-center space-y-3 sm:space-y-6">
           <h2 className="heading-h2 font-varela text-lg sm:text-3xl lg:text-4xl text-white leading-tight max-w-4xl mx-auto">
             An Intimate Forest Escape At The Heart Of<br className="hidden sm:inline" /> The Corbett Experience
           </h2>
 
-          <div className="max-w-6xl mx-auto pt-1 sm:pt-2">
-            <Form1 />
+          <div className="flex flex-col pt-2 text-left">
+            <BookingFormCard benefits={landingPageData.hero.benefits} />
           </div>
-
-          <p className="font-open-sans font-normal text-[14px] leading-[20px] tracking-normal text-white text-center pt-4">
-            Save 15% when you book direct · Free cancellation on most dates*
-          </p>
         </div>
       </div>
 
-      {/* Main Footer Info (Height: Hug 294px, Width: 1440px max, Background: #EEEEDC) */}
-      <div className="w-full bg-[#EEEEDC] border-t border-[#D6D2C7]">
-        <div className="max-w-[1440px] mx-auto py-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-16 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 font-sans">
+      {/* Main Footer Info (Height: Hug 294px, Width: 1440px max, Background: #EADCC0) */}
+      <div className="w-full bg-[#EADCC0] border-t border-[#BBAF98]">
+        <div className="max_width py-8 sm:py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 font-sans">
           {/* Column 1: Logo (Width: 149px, Height: 160px) */}
           <div className="flex items-center">
             <div className="relative w-[120px] h-[130px] sm:w-[149px] sm:h-[160px] shrink-0">
@@ -42,13 +38,13 @@ export const LandingFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 2: Location (Header 14px, Content 18px, Tertiary #6B635E, Secondary Icon #B58A4A, Font DM Sans) */}
+          {/* Column 2: Location (Header 14px, Content 18px, Tertiary #374238, Secondary Icon #E8BD3A, Font DM Sans) */}
           <div className="space-y-1.5 sm:space-y-2 max-w-[340px]">
-            <p className="font-dm-sans font-medium text-[14px] text-[#6B635E]">
+            <p className="font-dm-sans font-medium text-[14px] text-[#374238]">
               Location
             </p>
-            <div className="flex items-start gap-2.5 text-[18px] text-[#6B635E] font-dm-sans">
-              <span className="mt-1 text-[#B58A4A] shrink-0">
+            <div className="flex items-start gap-2.5 text-[18px] text-[#374238] font-dm-sans">
+              <span className="mt-1 text-[#8F6226] shrink-0">
                 <FooterLocationIcon />
               </span>
               <p className="leading-relaxed">
@@ -57,14 +53,14 @@ export const LandingFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 3: Contact (Header 14px, Content 18px, Tertiary #6B635E, Secondary Icon #B58A4A, Font DM Sans) */}
+          {/* Column 3: Contact (Header 14px, Content 18px, Tertiary #374238, Secondary Icon #E8BD3A, Font DM Sans) */}
           <div className="space-y-1.5 sm:space-y-2">
-            <p className="font-dm-sans font-medium text-[14px] text-[#6B635E]">
+            <p className="font-dm-sans font-medium text-[14px] text-[#374238]">
               Contact
             </p>
-            <div className="space-y-1.5 sm:space-y-2 text-[18px] text-[#6B635E] font-dm-sans">
+            <div className="space-y-1.5 sm:space-y-2 text-[18px] text-[#374238] font-dm-sans">
               <div className="flex items-start gap-2.5">
-                <span className="text-[#B58A4A] shrink-0">
+                <span className="text-[#8F6226] shrink-0">
                   <PhoneIcon />
                 </span>
                 <div className="flex flex-wrap gap-x-1">
@@ -73,7 +69,7 @@ export const LandingFooter: React.FC = () => {
                     <span key={phone} className="whitespace-nowrap">
                       <a
                         href={`tel:${phone.replace(/[\s-]/g, "")}`}
-                        className="hover:text-[#30402A] transition-colors"
+                        className="hover:text-[#131C15] transition-colors"
                       >
                         {phone.trim()}
                       </a>
@@ -83,12 +79,12 @@ export const LandingFooter: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-[#B58A4A] shrink-0">
+                <span className="text-[#8F6226] shrink-0">
                   <EmailIcon />
                 </span>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="hover:text-[#30402A] transition-colors"
+                  className="hover:text-[#131C15] transition-colors"
                 >
                   Email: {contact.email}
                 </a>
@@ -98,10 +94,12 @@ export const LandingFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Sub-Footer Bar (Primary Color #30402A, Height: 53px, Padding: px-6 md:px-16) */}
-      <div className="w-full bg-[#30402A] min-h-[44px] sm:h-[53px] py-2.5 sm:py-0 px-4 sm:px-6 md:px-16 flex flex-col sm:flex-row items-center justify-between text-[14px] text-white/90 font-dm-sans border-t border-[#30402A] gap-1 sm:gap-0 text-center sm:text-left">
+      {/* Bottom Sub-Footer Bar (Primary Color #131C15, Height: 53px, Padding: px-6 md:px-16) */}
+      <div className="w-full bg-[#131C15] min-h-[44px] sm:h-[53px] py-2.5 sm:py-0 flex flex-col sm:flex-row items-center justify-between text-[14px] text-white/90 font-dm-sans border-t border-[#131C15] gap-1 sm:gap-0 text-center sm:text-left">
+        <div className="max_width flex flex-col sm:flex-row items-center justify-between gap-1">
         <p>© 2026 AMALTAS. All rights reserved.</p>
         <p>Powered by Fielmente</p>
+        </div>
       </div>
     </footer>
   );

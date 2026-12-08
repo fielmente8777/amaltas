@@ -34,10 +34,10 @@ const RoomCard: React.FC<RoomItemProps> = ({
     <div
       className={`relative flex flex-col ${
         isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-      } items-center w-full max-w-[1320px] mx-auto bg-[#EEEEDC] lg:bg-transparent rounded-[8px] border border-[#D6D2C7] lg:border-none overflow-hidden lg:overflow-visible shadow-sm lg:shadow-none`}
+      } items-center w-full bg-[#EADCC0] lg:bg-transparent rounded-2xl border border-[#BBAF98] lg:border-none overflow-hidden lg:overflow-visible shadow-sm lg:shadow-none`}
     >
       {/* Image Slider Container with Direct Navigation */}
-      <div className="relative w-full lg:w-[775px] max-w-full h-[250px] sm:h-[340px] lg:h-[512px] rounded-t-[8px] lg:rounded-[8px] overflow-hidden shrink-0">
+      <div className="relative w-full lg:w-[64%] max-w-full h-[250px] sm:h-[340px] lg:h-[512px] rounded-t-2xl lg:rounded-2xl overflow-hidden shrink-0">
         <SwiperCarousel
           data={images}
           slidesPerView={1}
@@ -104,22 +104,22 @@ const RoomCard: React.FC<RoomItemProps> = ({
 
       {/* Content Box (Flush under image on Mobile matching Figma, Overlapping Box on Desktop) */}
       <div
-        className={`w-full lg:w-[609.33px] z-10 bg-[#EEEEDC] lg:border lg:border-[#D6D2C7] rounded-b-[8px] lg:rounded-[8px] px-5 sm:px-8 lg:px-[47px] pt-6 sm:pt-8 lg:pt-[47px] pb-6 sm:pb-8 lg:pb-[49px] flex flex-col lg:shadow-lg mt-0 ${
+        className={`w-full lg:w-[51%] z-10 bg-[#EADCC0] lg:border lg:border-[#BBAF98] rounded-b-2xl lg:rounded-2xl px-5 sm:px-8 lg:px-[47px] pt-6 sm:pt-8 lg:pt-[47px] pb-6 sm:pb-8 lg:pb-[49px] flex flex-col lg:shadow-lg mt-0 ${
           isEven
             ? "lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2"
             : "lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2"
         }`}
       >
         <div>
-          <span className="text-[11px] sm:text-[14px] lg:text-[16px] uppercase tracking-widest text-[#B58A4A] font-normal font-dm-sans block">
+          <span className="text-[11px] sm:text-[14px] lg:text-[16px] uppercase tracking-widest text-[#8F6226] font-normal font-dm-sans block">
             {room.tag}
           </span>
 
-          <h3 className="heading-h3 font-varela text-xl sm:text-2xl lg:text-3xl text-[#30402A] mt-2 sm:mt-3 lg:mt-[14px]">
+          <h3 className="heading-h3 font-varela text-xl sm:text-2xl lg:text-3xl text-[#131C15] mt-2 sm:mt-3 lg:mt-[14px]">
             {room.title}
           </h3>
 
-          <p className="text-[13px] sm:text-[15px] lg:text-[16px] text-[#6B635E] leading-relaxed font-manrope font-normal mt-2.5 sm:mt-3.5 lg:mt-[16px]">
+          <p className="text-[13px] sm:text-[15px] lg:text-[16px] text-[#374238] leading-relaxed font-manrope font-normal mt-2.5 sm:mt-3.5 lg:mt-[16px]">
             {room.description}
           </p>
         </div>
@@ -129,7 +129,7 @@ const RoomCard: React.FC<RoomItemProps> = ({
           {room.features.map((feat, idx) => (
             <span
               key={idx}
-              className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-transparent text-[#5F6764] text-[11px] sm:text-[12px] font-manrope font-normal rounded-[2px] border border-[#D6D2C7]"
+              className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-transparent text-[#4A554A] text-[11px] sm:text-[12px] font-manrope font-normal rounded-[2px] border border-[#BBAF98]"
             >
               {feat}
             </span>
@@ -146,22 +146,22 @@ const RoomCard: React.FC<RoomItemProps> = ({
 export const Room: React.FC = () => {
 
   return (
-    <Section className="w-full bg-[#FDF9EE] py-8 sm:py-12 md:py-20 px-4 sm:px-6 md:px-12 border-b border-[#D6D2C7]">
-      <div className="max-w-[1320px] mx-auto space-y-6 sm:space-y-10 md:space-y-16">
+    <Section className="w-full bg-[#131C15] py-8 sm:py-12 md:py-20 border-b border-[#2B3B2E]">
+      <div className="max_width space-y-6 sm:space-y-10 md:space-y-16">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 w-full">
           <div className="space-y-3 sm:space-y-4 md:space-y-6">
-            <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#B58A4A] font-medium font-dm-sans">
+            <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#E8BD3A] font-medium font-dm-sans">
               {landingPageData.accommodation.tag}
             </p>
             <h2
-              className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#30402A] leading-tight max-w-2xl"
+              className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#FAF6EE] leading-tight max-w-2xl"
               dangerouslySetInnerHTML={{ __html: landingPageData.accommodation.heading }}
             />
           </div>
           <div className="flex lg:justify-end">
             <p
-              className="text-[14px] sm:text-[16px] lg:text-[18px] text-[#6B635E] max-w-full lg:max-w-[490px] font-dm-sans leading-relaxed text-left"
+              className="text-[14px] sm:text-[16px] lg:text-[18px] text-[#C9D1C8] max-w-full lg:max-w-[490px] font-dm-sans leading-relaxed text-left"
               dangerouslySetInnerHTML={{ __html: landingPageData.accommodation.subtext }}
             />
           </div>

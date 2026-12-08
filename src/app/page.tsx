@@ -1,8 +1,7 @@
-import OfferSection from "../components/OfferSection";
 import LandingNavbar from "../components/navbar/LandingNavbar";
 import ImageB from "../components/banners/Image";
 import SlidingTitle from "../components/sliders/SlidingTitle";
-import Form1 from "../components/forms/Form1";
+import BookingFormCard from "../components/forms/BookingFormCard";
 import { SectionWithContainer } from "../components/sectionComponants";
 import { landingPageData } from "./(landing-page)/components/pagedata";
 import { About } from "./(landing-page)/components/About";
@@ -18,35 +17,26 @@ import { LandingFooter } from "./(landing-page)/components/LandingFooter";
 export default function LandingPage() {
   return (
 
-      <main className="">
-        {/* 1. Top Offer Announcement Bar */}
-        <OfferSection />
-
-        {/* 2. Header Navigation */}
+      <main className="min-h-screen w-full bg-bg-main text-dark-main font-sans">
+        {/* Header Navigation */}
         <LandingNavbar />
 
-        {/* 3. Hero Image Swiper Banner */}
+        {/* Hero Image Swiper Banner */}
         <ImageB hero={landingPageData.hero} />
 
-        {/* 4. Sliding Ticker Marquee */}
-        <SlidingTitle items={landingPageData.step} />
-
-        {/* 5. Horizontal Booking Form Strip & Benefits Disclaimer */}
+        {/* Horizontal Booking Form Strip & Benefits Disclaimer */}
         <SectionWithContainer
           defaultPadding={false}
-          sectionClassName="bg-[#30402A] border-b border-[#B58A4A]/30 py-3 sm:py-6 px-0 md:px-8"
-          containerClassName="!px-3 sm:!px-6 md:!px-12 lg:!px-16 space-y-2 sm:space-y-4 max-w-7xl mx-auto"
+          reveal={false}
+          sectionClassName="relative flow-root bg-dark-main pb-5 sm:pb-7"
+          containerClassName="relative z-30 -mt-12 sm:-mt-14 flex flex-col"
         >
-          <div id="form">
-            <Form1 />
-          </div>
-          <p
-            className="font-open-sans font-normal text-[14px] leading-[20px] tracking-normal text-white text-center max-w-3xl mx-auto pt-4"
-            dangerouslySetInnerHTML={{ __html: landingPageData.hero.benefits }}
-          />
+          <BookingFormCard id="form" benefits={landingPageData.hero.benefits} />
         </SectionWithContainer>
 
-        {/* 6. Remaining Landing Page Sections */}
+        <SlidingTitle items={landingPageData.step} />
+
+        {/* Remaining Landing Page Sections */}
         <About />
         <Room />
         <Experience />

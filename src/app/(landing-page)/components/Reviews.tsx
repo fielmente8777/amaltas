@@ -1,132 +1,279 @@
 "use client";
 
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { landingPageData } from "./pagedata";
-import { RatingStarIcon } from "@/src/utils/icons";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-
-// Swiper styles
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
+import { FaStar } from "react-icons/fa";
+import { Container, Section } from "@/src/components/sectionComponants";
+import { landingPageData } from "./pagedata";
 import "swiper/css";
-import "swiper/css/autoplay";
-import "swiper/css/pagination";
-import { Section } from "@/src/components/sectionComponants";
 
-export const Reviews: React.FC = () => {
-  const [paginationEl, setPaginationEl] = useState<HTMLDivElement | null>(null);
+const guestReviews = landingPageData.reviews.testimonials.map((review) => ({
+  ...review,
+  rating: Number.parseFloat(landingPageData.reviews.rating),
+}));
+const loopReviews = [...guestReviews, ...guestReviews];
+
+const COLLAPSED_QUOTE_CHARS = 114;
+
+function splitQuotePreview(quote: string): {
+  head: string;
+  tail: string;
+  isTruncated: boolean;
+} {
+  const normalized = quote.replace(/\s+/g, " ").trim();
+  if (normalized.length <= COLLAPSED_QUOTE_CHARS) {
+    return { head: normalized, tail: "", isTruncated: false };
+  }
+
+  const slice = normalized.slice(0, COLLAPSED_QUOTE_CHARS);
+  const lastSpace = slice.lastIndexOf(" ");
+  const splitIndex = lastSpace > 60 ? lastSpace : COLLAPSED_QUOTE_CHARS;
+  const rawHead = normalized.slice(0, splitIndex);
+  const head = rawHead.replace(/[,.;:!\s]+$/, "");
+  const tail = normalized.slice(head.length);
+
+  return {
+    head,
+    tail,
+    isTruncated: tail.trim().length > 0,
+  };
+}
+
+function ReviewQuote({
+  id,
+  quote,
+  isExpanded,
+  onToggle,
+}: {
+  id: string;
+  quote: string;
+  isExpanded: boolean;
+  onToggle: () => void;
+}) {
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const { head, tail, isTruncated } = splitQuotePreview(quote);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || !el.style.maxHeight) return;
+
+    const frame = requestAnimationFrame(() => {
+      el.style.maxHeight = `${el.scrollHeight}px`;
+    });
+
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.propertyName === "max-height") {
+        el.style.maxHeight = "";
+      }
+    };
+
+    el.addEventListener("transitionend", handleTransitionEnd);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("transitionend", handleTransitionEnd);
+    };
+  }, [isExpanded]);
+
+  const handleToggle = () => {
+    const el = boxRef.current;
+    if (el) {
+      el.style.maxHeight = `${el.offsetHeight}px`;
+    }
+    onToggle();
+  };
 
   return (
-    <Section className="w-full  bg-[#EEEEDC] py-8 sm:py-12 md:py-24 px-4 sm:px-6 md:px-12 border-b border-[#D6D2C7] overflow-hidden">
-      <div className="max-w-[1320px] mx-auto space-y-6 sm:space-y-8 md:space-y-12">
-        {/* Section Header with MakeMyTrip Badge */}
-        <div className="border-b border-[#D6D2C7]/40 pb-4 sm:pb-6 space-y-3 sm:space-y-4 md:space-y-6">
-          <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#B58A4A] font-medium font-dm-sans">
+    <div
+      ref={boxRef}
+      className="overflow-hidden transition-[max-height] duration-300 ease-in-out"
+    >
+      <blockquote
+        id={id}
+        className="mt-1 font-dm-sans text-[16px] leading-relaxed text-[#374238]"
+      >
+        {head}
+        {isTruncated && (
+          <>
+            {isExpanded ? (
+              <span className="review-tail-reveal">{tail} </span>
+            ) : (
+              "... "
+            )}
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-controls={id}
+              onClick={handleToggle}
+              className="ml-1 inline cursor-pointer text-sm font-semibold uppercase tracking-wider text-[#1E3824] underline underline-offset-4 transition-colors duration-200 hover:text-[#8F6226]"
+            >
+              {isExpanded ? "READ LESS" : "READ MORE"}
+            </button>
+          </>
+        )}
+      </blockquote>
+    </div>
+  );
+}
+
+export function Reviews() {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedAuthor, setExpandedAuthor] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!swiper?.autoplay) return;
+    if (expandedAuthor) {
+      swiper.autoplay.stop();
+    } else {
+      swiper.autoplay.start();
+    }
+  }, [swiper, expandedAuthor]);
+
+  return (
+    <Section
+      id="reviews"
+      defaultPadding={false}
+      className="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E] py-12 sm:py-16"
+    >
+      <Container>
+        <div className="mb-8 border-b border-[#2E3E31] pb-6 sm:mb-10">
+          <p className="mb-2 font-dm-sans text-sm font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
             {landingPageData.reviews.tag}
           </p>
-
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="heading-h2 font-varela text-[21px] xs:text-[23px] sm:text-4xl lg:text-[40px] text-[#30402A] leading-tight whitespace-nowrap sm:whitespace-normal">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="heading-h2 !text-2xl text-[#FAF6EE] sm:!text-[36px] sm:!leading-[44px]">
               {landingPageData.reviews.heading}
             </h2>
-
-            {/* Desktop MakeMyTrip Badge (Hidden on Mobile) */}
-            <div className="shrink-0 hidden sm:block">
-              <Image
-                src="/MakeMyTrip.png"
-                alt="MakeMyTrip 5.0 Rating"
-                width={132}
-                height={42}
-                className="w-[132px] h-[42px] object-contain"
-              />
-            </div>
-          </div>
-
-          {/* Stars and Mobile MakeMyTrip Badge */}
-          <div className="pt-0.5 sm:pt-1 space-y-2 sm:space-y-0">
-            {/* Mobile MakeMyTrip Badge (Placed directly above 5 Stars on Mobile) */}
-            <div className="sm:hidden block">
-              <Image
-                src="/MakeMyTrip.png"
-                alt="MakeMyTrip 5.0 Rating"
-                width={95}
-                height={30}
-                className="w-[95px] h-[30px] object-contain"
-              />
-            </div>
-
-            {/* 5 Rating Stars */}
-            <div className="flex items-center gap-1.5">
-              {[...Array(5)].map((_, i) => (
-                <RatingStarIcon key={i} className="w-[17px] h-[16px]" />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Auto Sliding Reviews Carousel */}
-        <div className="relative w-full">
-          <Swiper
-            modules={[Autoplay, Pagination]}
-            slidesPerView={1}
-            spaceBetween={16}
-            loop={true}
-            speed={800}
-            autoplay={{
-              delay: 3500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            pagination={{
-              el: paginationEl,
-              clickable: true,
-              bulletActiveClass: "!bg-[#30402A] !w-6 !rounded-[4px] !opacity-100",
-              bulletClass: "inline-block w-2.5 h-2.5 rounded-full bg-[#B58A4A] opacity-40 mx-1 cursor-pointer transition-all duration-300",
-            }}
-            breakpoints={{
-              640: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 24,
-              },
-            }}
-            className="w-full"
-          >
-            {landingPageData.reviews.testimonials.map((item, idx) => (
-              <SwiperSlide key={idx} className="h-auto flex py-1">
-                <div className="w-full h-full min-h-[227px] bg-[#FDF9EE] p-5 sm:p-6 rounded-[8px] border border-[#D6D2C7] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div className="space-y-2">
-                    <p className="text-[15px] sm:text-[16px] text-[#6B635E] font-dm-sans font-normal leading-relaxed line-clamp-4">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="border-t border-[#B58A4A] pt-3 mt-4">
-                    <h4 className="font-manrope font-semibold text-[#30402A] text-[14px]">
-                      {item.author}
-                    </h4>
-                    <p className="text-[12px] uppercase tracking-widest text-[#5C625B] font-manrope font-medium mt-0.5">
-                      {item.type}
-                    </p>
-                  </div>
+            <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-[#E8BD3A]/30 bg-[#1B281E] px-4 py-2 text-[#FAF6EE] shadow-sm">
+              <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={90} height={29} className="h-7 w-[90px] object-contain" />
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="font-dm-sans text-sm font-semibold text-[#FAF6EE]">
+                  {Number.parseFloat(landingPageData.reviews.rating).toFixed(1)}
+                </span>
+                <div className="flex gap-0.5 text-[#E8BD3A]" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <FaStar key={i} size={12} />
+                  ))}
                 </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          {/* Pagination dots container shifted below the cards */}
-          <div
-            ref={setPaginationEl}
-            className="flex justify-center items-center gap-1 mt-6 sm:mt-8 min-h-[20px]"
-          />
+                <span className="font-dm-sans text-xs text-[#C9D1C8]">
+                  {landingPageData.reviews.badge}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+        <Swiper
+          modules={[A11y, Autoplay, Keyboard]}
+          onSwiper={(instance) => setSwiper(instance)}
+          onSlideChange={(instance) =>
+            setActiveIndex(instance.realIndex % guestReviews.length)
+          }
+          slidesPerView={1}
+          spaceBetween={20}
+          breakpoints={{
+            768: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+          speed={800}
+          loop={true}
+          grabCursor={true}
+          keyboard={{ enabled: true, onlyInViewport: true }}
+          autoplay={{
+            delay: 3500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          className="reviews-slider"
+        >
+          {loopReviews.map((review, idx) => {
+            const initial = review.author.trim().charAt(0).toUpperCase() || "G";
+            const isExpanded = expandedAuthor === review.author;
+            return (
+              <SwiperSlide key={`${review.author}-${idx}`} className="!h-auto py-2">
+                <figure className="review-card group flex h-full min-h-[270px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-6 text-[#131C15] shadow-md transition-transform duration-300 motion-safe:hover:-translate-y-1">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <div
+                      className="flex gap-1 text-[#E8BD3A]"
+                      role="img"
+                      aria-label={`${review.rating} out of 5 stars`}
+                    >
+                      {Array.from({ length: review.rating }, (_, i) => (
+                        <FaStar key={i} aria-hidden="true" size={14} />
+                      ))}
+                    </div>
+                    <span className="rounded-full border border-[#131C15]/20 bg-[#131C15] px-2.5 py-0.5 font-dm-sans text-xs font-semibold text-[#E8BD3A]">
+                      {review.rating} / 5
+                    </span>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-4xl leading-none text-[#8F6226]/40 select-none"
+                  >
+                    &ldquo;
+                  </span>
+
+                  <ReviewQuote
+                    id={`review-${idx}`}
+                    quote={review.quote}
+                    isExpanded={isExpanded}
+                    onToggle={() =>
+                      setExpandedAuthor(isExpanded ? null : review.author)
+                    }
+                  />
+
+                  <div className="grow" />
+
+                  <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-[#131C15]/15 pt-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#131C15]/20 bg-[#131C15] font-display text-sm font-semibold text-[#E8BD3A]"
+                      >
+                        {initial}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-dm-sans text-sm font-semibold capitalize text-[#1E3824]">
+                          {review.author}
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#374238]/85">
+                          {review.type}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-[#131C15]/15 bg-white px-2.5 py-1">
+                      <Image src="/MakeMyTrip.png" alt="MakeMyTrip" width={64} height={20} className="h-5 w-16 object-contain" />
+                    </span>
+                  </figcaption>
+                </figure>
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
+        <div
+          className="mt-5 flex justify-center gap-1"
+          aria-label="Review navigation"
+        >
+          {guestReviews.map((review, index) => (
+            <button
+              key={review.author}
+              type="button"
+              onClick={() => swiper?.slideToLoop(index)}
+              aria-label={`View review ${index + 1}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+              className="flex h-11 min-w-9 cursor-pointer items-center justify-center px-1"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all duration-300 ${activeIndex === index ? "w-8 bg-[#E8BD3A]" : "w-2.5 bg-[#FAF6EE]/30 hover:bg-[#FAF6EE]/50"}`}
+              />
+            </button>
+          ))}
+        </div>
+      </Container>
     </Section>
   );
-};
-
-export default Reviews;
-
+}
