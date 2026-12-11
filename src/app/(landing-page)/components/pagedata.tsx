@@ -92,8 +92,7 @@ export const landingPageData = {
         image: "/rooms/s-room1.jpeg",
         images: ["/rooms/s-room1.jpeg", "/rooms/s-room2.jpeg"],
       },
-      { 
-
+      {
         id: "room-05",
         tag: "ROOM 05 · GARDEN PATIO",
         title: "Jhirna Room",
