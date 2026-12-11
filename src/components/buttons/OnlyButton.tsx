@@ -11,7 +11,7 @@ const OnlyButton: React.FC<OnlyButtonProps> = ({
 }) => {
   return (
     <button
-      className={`flex uppercase items-center gap-2 border w-fit px-4 py-2 rounded-lg font-semibold hover:scale-95 transition-all duration-300 ease-in-out hover:shadow-lg ${className}`}
+      className={`flex uppercase items-center gap-2 border w-fit px-4 py-2 rounded-2xl font-semibold hover:scale-95 transition-all duration-300 ease-in-out hover:shadow-lg ${className}`}
       {...props}
       onClick={onclick}
     >

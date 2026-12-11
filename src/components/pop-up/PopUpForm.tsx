@@ -71,13 +71,13 @@ export default function PopUpForm() {
           <MdClose size={17} />
         </button>
         <div className="mb-2.5 flex justify-center border-b border-[#2E3E31] pb-2.5">
-          <div className="rounded-xl bg-white p-1.5 overflow-hidden">
+          <div className="rounded-2xl overflow-hidden">
             <Image
               src={landingPageData.hero.logo}
               alt="Amaltas Villa"
               width={149}
               height={160}
-              className="w-[54px] h-auto object-contain"
+              className="w-[54px] h-auto object-contain transition-transform duration-700 ease-out hover:scale-105"
             />
           </div>
         </div>

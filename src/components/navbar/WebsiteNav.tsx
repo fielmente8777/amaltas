@@ -88,7 +88,7 @@ const WebsiteNav = () => {
             target="_blank"
             rel="noopener noreferrer"
             className={`
-            w-fit rounded-lg
+            w-fit rounded-2xl
             max-md:hidden
             uppercase
             ${

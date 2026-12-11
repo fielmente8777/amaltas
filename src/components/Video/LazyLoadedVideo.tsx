@@ -16,9 +16,18 @@ export default function LazyLoadedVideo({
   poster,
 }: LazyLoadedVideoProps) {
   return (
-    <SEOVideo
-      src={src}
-      poster={poster}
-    />
+    <div className="relative w-full h-full">
+      {poster && (
+        <img
+          src={poster}
+          alt="Amaltas Villa"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover/video:scale-105"
+        />
+      )}
+      <SEOVideo
+        src={src}
+        poster={poster}
+      />
+    </div>
   );
 }

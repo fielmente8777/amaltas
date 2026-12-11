@@ -11,13 +11,9 @@ export const LandingFooter: React.FC = () => {
   return (
     <footer className="w-full font-sans max_screen_width">
       {/* Dark Green Booking Form Banner Strip Above Footer */}
-      <div id="booking-form" className="w-full bg-[#131C15] py-8 sm:py-10 md:py-16 border-b border-[#E8BD3A]/30">
-        <div className="max_width text-center space-y-3 sm:space-y-6">
-          <h2 className="heading-h2 font-varela text-lg sm:text-3xl lg:text-4xl text-white leading-tight max-w-4xl mx-auto">
-            An Intimate Forest Escape At The Heart Of<br className="hidden sm:inline" /> The Corbett Experience
-          </h2>
-
-          <div className="flex flex-col pt-2 text-left">
+      <div id="booking-form" className="w-full bg-[#131C15] py-8 sm:py-10 md:py-12 border-b border-[#E8BD3A]/30">
+        <div className="max_width">
+          <div className="flex flex-col text-left">
             <BookingFormCard benefits={landingPageData.hero.benefits} />
           </div>
         </div>
@@ -28,24 +24,24 @@ export const LandingFooter: React.FC = () => {
         <div className="max_width py-8 sm:py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 font-sans">
           {/* Column 1: Logo (Width: 149px, Height: 160px) */}
           <div className="flex items-center">
-            <div className="relative w-[120px] h-[130px] sm:w-[149px] sm:h-[160px] shrink-0">
+            <div className="relative w-[120px] h-[130px] sm:w-[149px] sm:h-[160px] rounded-2xl overflow-hidden shrink-0">
               <Image
                 src="/logo-image1.png"
                 alt="Amaltas Logo"
                 fill
-                className="object-contain"
+                className="object-contain transition-transform duration-700 ease-out hover:scale-105"
               />
             </div>
           </div>
 
-          {/* Column 2: Location (Header 14px, Content 18px, Tertiary #374238, Secondary Icon #E8BD3A, Font DM Sans) */}
+          {/* Column 2: Location */}
           <div className="space-y-1.5 sm:space-y-2 max-w-[340px]">
-            <p className="font-dm-sans font-medium text-[14px] text-[#374238]">
+            <p className="font-sans font-medium text-[13px] uppercase tracking-[2px] text-[#8F6226]">
               Location
             </p>
-            <div className="flex items-start gap-2.5 text-[18px] text-[#374238] font-dm-sans">
-              <span className="mt-1 text-[#8F6226] shrink-0">
-                <FooterLocationIcon />
+            <div className="flex items-start gap-2.5 text-[18px] leading-relaxed text-[#374238] font-sans">
+              <span className="mt-1.5 text-[#8F6226] shrink-0">
+                <FooterLocationIcon className="w-[18px] h-[18px]" />
               </span>
               <p className="leading-relaxed">
                 {landingPageData.contact.location}
@@ -53,18 +49,17 @@ export const LandingFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 3: Contact (Header 14px, Content 18px, Tertiary #374238, Secondary Icon #E8BD3A, Font DM Sans) */}
+          {/* Column 3: Contact */}
           <div className="space-y-1.5 sm:space-y-2">
-            <p className="font-dm-sans font-medium text-[14px] text-[#374238]">
+            <p className="font-sans font-medium text-[13px] uppercase tracking-[2px] text-[#8F6226]">
               Contact
             </p>
-            <div className="space-y-1.5 sm:space-y-2 text-[18px] text-[#374238] font-dm-sans">
-              <div className="flex items-start gap-2.5">
+            <div className="space-y-1.5 sm:space-y-2 text-[18px] leading-relaxed text-[#374238] font-sans">
+              <div className="flex items-center gap-2.5">
                 <span className="text-[#8F6226] shrink-0">
-                  <PhoneIcon />
+                  <PhoneIcon className="w-[18px] h-[18px]" />
                 </span>
                 <div className="flex flex-wrap gap-x-1">
-                  <span>Call:</span>
                   {contact.phone.map((phone, index) => (
                     <span key={phone} className="whitespace-nowrap">
                       <a
@@ -80,13 +75,13 @@ export const LandingFooter: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="text-[#8F6226] shrink-0">
-                  <EmailIcon />
+                  <EmailIcon className="w-[18px] h-[18px]" />
                 </span>
                 <a
                   href={`mailto:${contact.email}`}
                   className="hover:text-[#131C15] transition-colors"
                 >
-                  Email: {contact.email}
+                  {contact.email}
                 </a>
               </div>
             </div>

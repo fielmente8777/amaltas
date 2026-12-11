@@ -7,13 +7,14 @@ export const landingPageData = {
       '<span class="font-bold">Leave the city behind.</span><br/><span class="font-normal">Let the </span><span class="italic font-light">forest</span><span class="font-normal"> set the pace.</span>',
     description:
       "A boutique villa on Dhela Road, built for a slower, more personal Corbett.",
-    benefits:
-      "Save 15% when you book direct · Free cancellation on most dates*",
+    benefits: "Save 15% when you book direct + free complimentary breakfast",
     images: [
-      "/banner/image1.jpg",
       "/banner/image2.jpg",
-      "/banner/image3.jpg",
+      "/banner/image1.jpg",
       "/banner/image4.jpg",
+      "/banner/image3.jpg",
+      "/banner/image5.webp",
+      "/banner/image6.webp",
     ],
   },
   step: [
@@ -34,7 +35,7 @@ export const landingPageData = {
   },
   accommodation: {
     tag: "ONE ACCOMMODATION",
-    heading: "Six Rooms, Each Named For<br />The Forest It Faces.",
+    heading: "Five Rooms, Each Named For<br />The Forest It Faces.",
     subtext:
       'A compact inventory on purpose, fewer guests, more<br class="hidden lg:inline" /> attention, and rooms that stay quiet.',
     rooms: [
@@ -50,6 +51,8 @@ export const landingPageData = {
           "/rooms/b-room1.jpg",
           "/rooms/b-room2.jpg",
           "/rooms/b-room3.jpg",
+          "/rooms/b-room5.webp",
+          "/rooms/b-room6.webp",
           "/rooms/b-room4.jpg",
         ],
       },
@@ -65,6 +68,9 @@ export const landingPageData = {
           "/rooms/du-room1.jpg",
           "/rooms/du-room2.jpg",
           "/rooms/du-room3.jpg",
+          // "/rooms/du-room4.webp",
+          // "/rooms/du-room5.webp",
+          // "/rooms/du-room6.webp",
         ],
       },
       {
@@ -79,7 +85,12 @@ export const landingPageData = {
           "/rooms/d-room1.jpg",
           "/rooms/d-room2.jpg",
           "/rooms/d-room3.jpg",
+          "/rooms/d-room7.webp",
           "/rooms/d-room4.jpg",
+          // "/rooms/d-room6.webp",
+          "/rooms/d-room8.webp",
+          "/rooms/d-room9.webp",
+          "/rooms/d-romm5.jpg",
         ],
       },
       {
@@ -102,7 +113,6 @@ export const landingPageData = {
         image: "/rooms/j-room.jpeg",
         images: ["/rooms/j-room.jpeg", "/rooms/j-room3.jpeg"],
       },
-
     ],
   },
   experience: {
@@ -135,6 +145,18 @@ export const landingPageData = {
     tag: "DINING",
     heading: "Meals Worth Slowing<br />Down For",
     image: "/dining-image.jpg",
+    images: [
+      { src: "/dining-image.jpg", alt: "Wild Breakfast at Amaltas Villa" },
+      {
+        src: "/gallery/gallery-new-g.webp",
+        alt: "The Dining Room at Amaltas Villa",
+      },
+      {
+        src: "/gallery/gallery-new-c.webp",
+        alt: "Couple's Private Dining at Amaltas Villa",
+      },
+      { src: "/dining.png", alt: "Bonfire Dinners at Amaltas Villa" },
+    ],
     items: [
       {
         title: "Wild Breakfast",
@@ -164,8 +186,7 @@ export const landingPageData = {
     subtext: "Every space, moment and detail, captured.",
     images: [
       "/gallery/gallery-s1.jpg",
-      "/rooms/d-room2.jpg",
-      "/gallery/gallery-s3.jpg",
+      // "/rooms/d-room6.webp",
       "/gallery/gallery-s4.jpg",
       "/gallery/gallery-s5.jpg",
       "/gallery/gallery-d02.jpg",
@@ -176,16 +197,29 @@ export const landingPageData = {
       "/gallery/gallery-d15.jpg",
       "/gallery/gallery-d16.jpg",
       "/gallery/gallery-d19.jpg",
+      "/rooms/d-room2.jpg",
+      "/rooms/d-room3.jpg",
+      "/rooms/j-room2.jpeg",
+      "/rooms/d-room7.webp",
+      "/rooms/d-room4.jpg",
+      "/rooms/d-room8.webp",
+      // "/rooms/s-room2.jpeg",
+      "/rooms/d-room9.webp",
+      // "/rooms/s-room1.jpeg",
+      // "/rooms/j-room1.jpeg",
+      // "/dining-image.jpg",
+      "/rooms/s-room2.jpeg",
+
       "/gallery/gallery-d24.jpg",
       "/gallery/gallery-d25.jpg",
       "/gallery/gallery-d31.jpg",
       "/gallery/gallery-d32.jpg",
+      "/rooms/d-romm5.jpg",
     ],
   },
   location: {
     tag: "LOCATION",
-    heading:
-      "<strong>No Mechanical Roar</strong><br />Close to Jim Corbett Safari Gates – Dhela & Jhirna Zones",
+    heading: "Close to Jim Corbett Safari Gates – Dhela & Jhirna Zones",
     // heading: "Close To The Gate, Far From The Noise.",
     address:
       "Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand",
@@ -198,9 +232,11 @@ export const landingPageData = {
     ],
     video: {
       src: "/location-video.mp4",
-      poster: "/gallery/gallery-s1.jpg",
+      poster: "/banner/image4.jpg",
     },
-    videoPlaceholder: "/gallery/gallery-s1.jpg",
+    videoPlaceholder: "/banner/image4.jpg",
+    mapUrl:
+      "https://maps.google.com/maps?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
   faqs: {
     tag: "BEFORE YOU BOOK",
@@ -216,7 +252,7 @@ export const landingPageData = {
       },
       {
         q: "Can we book the whole property?",
-        a: "Absolutely. Small groups, families, or corporate retreats can reserve all 6 rooms for an exclusive boutique experience.",
+        a: "Absolutely. Small groups, families, or corporate retreats can reserve all 5 rooms for an exclusive boutique experience.",
       },
       {
         q: "What about food?",
@@ -232,43 +268,41 @@ export const landingPageData = {
     tag: "GUESTS REVIEWS",
     heading: "Stories From The Stay",
     rating: "5.0 ★★★★★",
-    badge: "MakeMyTrip Verified",
+    badge: "Google & MakeMyTrip Verified",
     testimonials: [
+      {
+        quote:
+          "Such an amazing place, best service provided by staff, overall good experience.",
+        author: "Sapna Kumari",
+        type: "VERIFIED GUEST · GOOGLE",
+        source: "Google",
+      },
       {
         quote:
           "Small, quiet, and looked after. The staff arranged our safari and the bonfire evening was the highlight of the trip.",
         author: "Priyanka & Arjun",
         type: "COUPLE · DELHI",
+        source: "MakeMyTrip",
       },
       {
-        quote:
-          "An unforgettable forest getaway! The rooms frame the jungle beautifully, and the food feels like home.",
-        author: "Rohan & Family",
-        type: "FAMILY · CHANDIGARH",
+        quote: "Amazing food, clean property and well maintained facilities.",
+        author: "Satyam Saxena",
+        type: "VERIFIED GUEST · GOOGLE",
+        source: "Google",
       },
       {
         quote:
           "Peaceful atmosphere, warm hospitality, and perfect location near Dhela gate. Highly recommended!",
-        author: "Vikram & Friends",
-        type: "GROUP · GURUGRAM",
+        author: "Rohan & Family",
+        type: "FAMILY · CHANDIGARH",
+        source: "MakeMyTrip",
       },
       {
         quote:
           "The attention to detail, tranquil surroundings, and personalized hospitality made our holiday truly special.",
-        author: "Ananya & Kabir",
-        type: "COUPLE · NOIDA",
-      },
-      {
-        quote:
-          "Delicious authentic Kumaoni meals and peaceful morning walks in nature right by our villa. A hidden gem!",
-        author: "Meera & Rajesh",
-        type: "FAMILY · JAIPUR",
-      },
-      {
-        quote:
-          "Exceptional service, immaculate rooms, and great proximity to Jim Corbett safari zones. We will definitely return.",
-        author: "Siddharth & Friends",
-        type: "GROUP · MUMBAI",
+        author: "Vikram & Friends",
+        type: "GROUP · GURUGRAM",
+        source: "MakeMyTrip",
       },
     ],
   },

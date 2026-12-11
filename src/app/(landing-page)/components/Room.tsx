@@ -20,24 +20,43 @@ interface RoomItemProps {
     image: string;
     images?: string[];
   };
-  isEven: boolean;
 }
 
-const RoomCard: React.FC<RoomItemProps> = ({
-  room,
-  isEven,
-}) => {
+function RoomSlideImage({ src, alt }: { src: string; alt: string }) {
+  const [isPortrait, setIsPortrait] = React.useState(false);
+
+  const checkOrientation = React.useCallback((img: HTMLImageElement | null) => {
+    if (img && img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth) {
+      setIsPortrait(true);
+    }
+  }, []);
+
+  return (
+    <div className="relative w-full h-full bg-black">
+      <Image
+        ref={checkOrientation}
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+        onLoad={(e) => checkOrientation(e.currentTarget)}
+        className={`${
+          isPortrait ? "object-contain" : "object-cover object-center"
+        } transition-transform duration-700 ease-out group-hover/room:scale-105`}
+      />
+    </div>
+  );
+}
+
+const RoomCard: React.FC<RoomItemProps> = ({ room }) => {
   const [swiperInstance, setSwiperInstance] = React.useState<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = React.useState(0);
   const images = room.images && room.images.length > 0 ? room.images : [room.image];
 
   return (
-    <div
-      className={`relative flex flex-col ${
-        isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-      } items-center w-full bg-[#EADCC0] lg:bg-transparent rounded-2xl border border-[#BBAF98] lg:border-none overflow-hidden lg:overflow-visible shadow-sm lg:shadow-none`}
-    >
-      {/* Image Slider Container with Direct Navigation */}
-      <div className="relative w-full lg:w-[64%] max-w-full h-[250px] sm:h-[340px] lg:h-[512px] rounded-t-2xl lg:rounded-2xl overflow-hidden shrink-0">
+    <article className="flex flex-col w-full md:w-[calc(50%-14px)] lg:w-[calc((100%-56px)/3)] min-w-0 bg-[#EADCC0] rounded-2xl border border-[#BBAF98] overflow-hidden shadow-lg">
+      {/* Top Image Slider */}
+      <div className="group/room relative w-full min-w-0 h-[220px] sm:h-[240px] bg-black overflow-hidden shrink-0">
         <SwiperCarousel
           data={images}
           slidesPerView={1}
@@ -45,137 +64,130 @@ const RoomCard: React.FC<RoomItemProps> = ({
           modules={[Navigation, Autoplay]}
           autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
           onSwiper={(swiper) => setSwiperInstance(swiper)}
+          onRealIndexChange={(swiper) => setActiveIndex(swiper.realIndex)}
           loop={true}
           speed={700}
           className="w-full h-full"
           swiperSlideClassName="w-full h-full"
           renderSlide={(img) => (
-            <div className="relative w-full h-full">
-              <Image
-                src={img}
-                alt={room.title}
-                fill
-                className="object-cover object-center"
-              />
-            </div>
+            <RoomSlideImage src={img} alt={room.title} />
           )}
         />
 
-        {/* Mobile Navigation Arrow Buttons (Left & Right edges, vertically centered - 32px size & left/right-1.5) */}
-        <button
-          type="button"
-          onClick={() => swiperInstance?.slidePrev()}
-          aria-label="Previous photo"
-          className="lg:hidden absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-[0.8] sm:scale-100"
-        >
-          <BtnPrevIcon />
-        </button>
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => swiperInstance?.slidePrev()}
+              aria-label="Previous photo"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-90"
+            >
+              <BtnPrevIcon />
+            </button>
 
-        <button
-          type="button"
-          onClick={() => swiperInstance?.slideNext()}
-          aria-label="Next photo"
-          className="lg:hidden absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-[0.8] sm:scale-100"
-        >
-          <BtnNextIcon />
-        </button>
+            <button
+              type="button"
+              onClick={() => swiperInstance?.slideNext()}
+              aria-label="Next photo"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 transition-transform active:opacity-75 cursor-pointer drop-shadow-md flex items-center justify-center scale-90"
+            >
+              <BtnNextIcon />
+            </button>
 
-        {/* Desktop Navigation Buttons: Flow Horizontal, Width: 88px, Height: 40px, Top: 454px, Left: 21px, Gap: 8px */}
-        <div className="hidden lg:flex absolute z-20 flex-row items-center gap-[8px] w-[88px] h-[40px] top-[454px] left-[21px]">
-          <button
-            type="button"
-            onClick={() => swiperInstance?.slidePrev()}
-            aria-label="Previous photo"
-            className="w-[40px] h-[40px] cursor-pointer drop-shadow-md flex items-center justify-center hover:opacity-90 active:opacity-75 shrink-0"
-          >
-            <BtnPrevIcon />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => swiperInstance?.slideNext()}
-            aria-label="Next photo"
-            className="w-[40px] h-[40px] cursor-pointer drop-shadow-md flex items-center justify-center hover:opacity-90 active:opacity-75 shrink-0"
-          >
-            <BtnNextIcon />
-          </button>
-        </div>
+            <div
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1"
+              role="group"
+              aria-label={`${room.title} photos`}
+            >
+              {images.map((img, index) => (
+                <button
+                  key={`${img}-dot-${index}`}
+                  type="button"
+                  onClick={() => swiperInstance?.slideToLoop(index)}
+                  aria-label={`Go to ${room.title} photo ${index + 1}`}
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  className="flex cursor-pointer items-center justify-center p-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2 rounded-full transition-all duration-300 drop-shadow-sm ${
+                      activeIndex === index
+                        ? "w-6 bg-white"
+                        : "w-2 bg-white/55 hover:bg-white/85"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Content Box (Flush under image on Mobile matching Figma, Overlapping Box on Desktop) */}
-      <div
-        className={`w-full lg:w-[51%] z-10 bg-[#EADCC0] lg:border lg:border-[#BBAF98] rounded-b-2xl lg:rounded-2xl px-5 sm:px-8 lg:px-[47px] pt-6 sm:pt-8 lg:pt-[47px] pb-6 sm:pb-8 lg:pb-[49px] flex flex-col lg:shadow-lg mt-0 ${
-          isEven
-            ? "lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2"
-            : "lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2"
-        }`}
-      >
+      {/* Card Body */}
+      <div className="flex flex-col flex-1 p-5 sm:p-6">
         <div>
-          <span className="text-[11px] sm:text-[14px] lg:text-[16px] uppercase tracking-widest text-[#8F6226] font-normal font-dm-sans block">
+          <span className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans block">
             {room.tag}
           </span>
 
-          <h3 className="heading-h3 font-varela text-xl sm:text-2xl lg:text-3xl text-[#131C15] mt-2 sm:mt-3 lg:mt-[14px]">
+          <h3 className="font-display text-xl sm:text-2xl leading-snug font-normal text-[#131C15] mt-4">
             {room.title}
           </h3>
 
-          <p className="text-[13px] sm:text-[15px] lg:text-[16px] text-[#374238] leading-relaxed font-manrope font-normal mt-2.5 sm:mt-3.5 lg:mt-[16px]">
+          <p className="text-base text-[#374238] leading-relaxed font-sans font-normal mt-2.5">
             {room.description}
           </p>
         </div>
 
         {/* Feature Tags */}
-        <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3.5 sm:mt-4 lg:mt-[23px]">
+        <div className="flex flex-wrap gap-2 mt-auto pt-4">
           {room.features.map((feat, idx) => (
             <span
               key={idx}
-              className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-transparent text-[#4A554A] text-[11px] sm:text-[12px] font-manrope font-normal rounded-[2px] border border-[#BBAF98]"
+              className="px-3 py-1 bg-transparent text-[#4A554A] text-xs font-sans font-normal rounded-2xl border border-[#BBAF98]"
             >
               {feat}
             </span>
           ))}
         </div>
-
-        {/* Actions */}
-        <SectionActionButtons section={room.title} compact className="mt-4 sm:mt-5 lg:mt-[25px]" />
       </div>
-    </div>
+    </article>
   );
 };
 
 export const Room: React.FC = () => {
-
   return (
     <Section className="w-full bg-[#131C15] py-8 sm:py-12 md:py-20 border-b border-[#2B3B2E]">
-      <div className="max_width space-y-6 sm:space-y-10 md:space-y-16">
+      <div className="max_width space-y-6 sm:space-y-10 md:space-y-14">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 w-full">
-          <div className="space-y-3 sm:space-y-4 md:space-y-6">
-            <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#E8BD3A] font-medium font-dm-sans">
+          <div className="space-y-4">
+            <p className="text-sm uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
               {landingPageData.accommodation.tag}
             </p>
             <h2
-              className="heading-h2 font-varela text-2xl sm:text-4xl lg:text-5xl text-[#FAF6EE] leading-tight max-w-2xl"
+              className="heading-h2 text-[#FAF6EE] max-w-2xl"
               dangerouslySetInnerHTML={{ __html: landingPageData.accommodation.heading }}
             />
           </div>
           <div className="flex lg:justify-end">
             <p
-              className="text-[14px] sm:text-[16px] lg:text-[18px] text-[#C9D1C8] max-w-full lg:max-w-[490px] font-dm-sans leading-relaxed text-left"
+              className="text-base text-[#C9D1C8] max-w-full lg:max-w-[490px] font-sans leading-relaxed text-left"
               dangerouslySetInnerHTML={{ __html: landingPageData.accommodation.subtext }}
             />
           </div>
         </div>
 
-        {/* Room Cards Stack */}
-        <div className="space-y-8 sm:space-y-16 lg:space-y-24">
-          {landingPageData.accommodation.rooms.map((room, index) => (
-            <RoomCard
-              key={room.id}
-              room={room}
-              isEven={index % 2 === 0}
-            />
+        {/* Centered 3-Column Rooms Layout (3 on row 1, 2 centered on row 2) */}
+        <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-7">
+          {landingPageData.accommodation.rooms.map((room) => (
+            <RoomCard key={room.id} room={room} />
           ))}
+        </div>
+
+        {/* Centered Section CTAs Below All 5 Rooms */}
+        <div className="flex justify-center pt-2 sm:pt-4">
+          <SectionActionButtons section="Accommodation" theme="dark" />
         </div>
       </div>
     </Section>

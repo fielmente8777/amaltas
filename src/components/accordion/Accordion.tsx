@@ -11,7 +11,7 @@ const Accordion: React.FC<FaqSectionProps["items"][0]> = ({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="p-4 bg-white rounded-md border border-[#DFD6C9]">
+    <div className="p-4 bg-white rounded-2xl border border-[#DFD6C9]">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}

@@ -28,13 +28,12 @@ export const FillLocationIcon = () => (
   </svg>
 );
 
-export const FillCallIcon = () => (
+export const FillCallIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg
-    width={20}
-    height={20}
     viewBox="0 0 20 20"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    className={className}
   >
     <mask
       id="mask0_13_406"
@@ -56,13 +55,12 @@ export const FillCallIcon = () => (
   </svg>
 );
 
-export const FillMailIcon = () => (
+export const FillMailIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg
-    width={20}
-    height={20}
     viewBox="0 0 20 20"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    className={className}
   >
     <mask
       id="mask0_13_412"
@@ -243,8 +241,12 @@ export const FooterLocationIcon = ({ className = "" }: { className?: string }) =
   </svg>
 );
 
-export const PhoneIcon = () => <FillCallIcon />;
-export const EmailIcon = () => <FillMailIcon />;
+export const PhoneIcon = ({ className }: { className?: string }) => (
+  <FillCallIcon className={className} />
+);
+export const EmailIcon = ({ className }: { className?: string }) => (
+  <FillMailIcon className={className} />
+);
 export const MapIcon = () => <FillLocationIcon />;
 
 export const BtnPrevIcon = () => (
