@@ -92,16 +92,18 @@ export const landingPageData = {
         image: "/rooms/s-room1.jpeg",
         images: ["/rooms/s-room1.jpeg", "/rooms/s-room2.jpeg"],
       },
-      {
+      { 
+
         id: "room-05",
         tag: "ROOM 05 · GARDEN PATIO",
         title: "Jhirna Room",
         description:
           "Ground-level suite opening directly onto lush private garden space, ideal for quiet reading and tea.",
         features: ["King bed", "Garden patio", "Private entrance"],
-        image: "/rooms/j-room1.jpeg",
-        images: ["/rooms/j-room1.jpeg", "/rooms/j-room2.jpeg"],
+        image: "/rooms/j-room.jpeg",
+        images: ["/rooms/j-room.jpeg", "/rooms/j-room3.jpeg"],
       },
+
     ],
   },
   experience: {
@@ -156,17 +158,29 @@ export const landingPageData = {
       },
     ],
   },
+
   gallery: {
     tag: "EXPLORE GALLERY",
     heading: "A Glimpse Of Amaltas",
     subtext: "Every space, moment and detail, captured.",
     images: [
       "/gallery/gallery-s1.jpg",
-      "/gallery/gallery-s2.jpg",
       "/rooms/d-room2.jpg",
       "/gallery/gallery-s3.jpg",
       "/gallery/gallery-s4.jpg",
       "/gallery/gallery-s5.jpg",
+      "/gallery/gallery-d02.jpg",
+      // "/gallery/gallery-d04.jpg",
+      "/gallery/gallery-d08.jpg",
+      "/gallery/gallery-d13.jpg",
+      "/gallery/gallery-d14.jpg",
+      "/gallery/gallery-d15.jpg",
+      "/gallery/gallery-d16.jpg",
+      "/gallery/gallery-d19.jpg",
+      "/gallery/gallery-d24.jpg",
+      "/gallery/gallery-d25.jpg",
+      "/gallery/gallery-d31.jpg",
+      "/gallery/gallery-d32.jpg",
     ],
   },
   location: {
