@@ -10,6 +10,16 @@ export const About = () => (
     sectionClassName="bg-dark-main text-[#FAF6EE] border-b border-[#2B3B2E]"
     containerClassName="pt-12 sm:pt-16 md:pt-[111px] pb-12 sm:pb-16 md:pb-24"
   >
+    {/* Mobile Header: Eyebrow + H2 above image on < lg */}
+    <div className="lg:hidden space-y-4 mb-6 sm:mb-8">
+      <p className="text-[16px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-sans">
+        {landingPageData.about.tag}
+      </p>
+      <h2 className="heading-h2 text-[#FAF6EE]">
+        {landingPageData.about.heading}
+      </h2>
+    </div>
+
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
       {/* Left Side: Same Video Component */}
       <div className="flex justify-center lg:justify-start">
@@ -27,7 +37,7 @@ export const About = () => (
 
       {/* Right Side: Heading + Description + Buttons */}
       <div className="space-y-5 sm:space-y-6">
-        <div className="space-y-4">
+        <div className="hidden lg:block space-y-4">
           <p className="text-[16px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-sans">
             {landingPageData.about.tag}
           </p>
