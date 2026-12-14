@@ -15,7 +15,7 @@ export default function BookingFormCard({ id, benefits }: BookingFormCardProps) 
     <>
       <div
         id={id}
-        className="w-full rounded-t-2xl bg-white p-4 shadow-[0_-8px_35px_rgba(0,0,0,0.06)] sm:p-5"
+        className="w-full rounded-t-2xl bg-white p-3.5 shadow-[0_-8px_35px_rgba(0,0,0,0.06)] sm:p-4"
       >
         <Form1 />
       </div>

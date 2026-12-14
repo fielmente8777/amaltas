@@ -119,8 +119,8 @@ export default function Form1({ gridView = false }: Form1Props) {
               autoComplete="tel-country-code"
               value={formData.countryCode}
               onChange={handleChange}
-              style={{ width: `${formData.countryCode.length + 2.5}ch` }}
-              className="appearance-none pr-4"
+              style={{ width: `calc(${formData.countryCode.length}ch + 1.15rem)` }}
+              className="appearance-none pr-3.5"
             >
               {countries.map((country, index) => (
                 <option key={`${country.name}-${index}`} value={country.code} className="bg-[#FAF6EE] text-[#131C15]">
@@ -195,7 +195,7 @@ export default function Form1({ gridView = false }: Form1Props) {
           <span aria-hidden="true">
             <GuestsIcon />
           </span>
-          <span className="min-w-0 flex-1 truncate text-[#4d4d4d] text-base">
+          <span className="min-w-0 flex-1 truncate text-[#4d4d4d] text-[15px]">
             {guestLabel}
           </span>
           <IoIosArrowDown

@@ -29,7 +29,7 @@ export default function LandingPage() {
           defaultPadding={false}
           reveal={false}
           sectionClassName="relative flow-root bg-dark-main pb-5 sm:pb-7"
-          containerClassName="relative z-30 -mt-12 sm:-mt-14 flex flex-col"
+          containerClassName="relative z-30 -mt-12 sm:-mt-14 flex flex-col !max-w-[1440px] xl:!px-6"
         >
           <BookingFormCard id="form" benefits={landingPageData.hero.benefits} />
         </SectionWithContainer>
