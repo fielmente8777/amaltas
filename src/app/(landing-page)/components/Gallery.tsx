@@ -53,13 +53,13 @@ export function Gallery() {
     >
       <Container>
         <div className="mb-7 text-center sm:mb-9">
-          <p className="mb-4 font-sans text-sm uppercase font-medium tracking-[2.3px] text-[#8F6226]">
+          <p className="mb-4 font-sans text-[16px] uppercase font-medium tracking-[2.3px] text-[#8F6226]">
             {data.tag}
           </p>
           <h2 className="heading-h2 text-[#1E3824]">
             {data.heading}
           </h2>
-          <p className="mt-3 font-sans text-base leading-relaxed text-[#374238]">
+          <p className="mt-3 font-sans text-[18px] leading-relaxed text-[#374238]">
             {data.subtext}
           </p>
         </div>

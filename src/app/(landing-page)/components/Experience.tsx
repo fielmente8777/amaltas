@@ -20,7 +20,7 @@ export const Experience: React.FC = () => {
     <Section className="w-full bg-[#EADCC0] py-8 sm:py-12 md:py-20 border-b border-[#BBAF98]">
       {/* Section Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto px-4 sm:px-6 mb-4 sm:mb-8 md:mb-12">
-        <p className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
+        <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
           {landingPageData.experience.tag}
         </p>
         <h2 className="heading-h2 text-[#131C15]">

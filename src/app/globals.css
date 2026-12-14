@@ -176,7 +176,7 @@ html {
   font-size: 16px;
 }
 .booking-form--banner {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(150px, 0.8fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(150px, 0.85fr);
 }
 .booking-form--popup {
   grid-template-columns: minmax(0, 1fr);
@@ -190,7 +190,7 @@ html {
   align-items: center;
   gap: 10px;
   min-height: 64px;
-  padding: 12px 18px;
+  padding: 12px 14px;
   border: 1px solid transparent;
   border-radius: 16px;
   background: #f7f7f7;
@@ -199,7 +199,7 @@ html {
     border-color 0.2s,
     box-shadow 0.2s;
 }
-.booking-field > span {
+.booking-field > span:first-child {
   display: flex;
   flex-shrink: 0;
   color: #131C15;
@@ -326,20 +326,28 @@ html {
 }
 @media (max-width: 1279px) {
   .booking-form--banner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .booking-form--banner .booking-submit {
+    grid-column: auto;
+  }
+  .booking-field {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .booking-form--banner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .booking-form--banner .booking-submit {
     grid-column: 1 / -1;
-  }
-  .booking-field {
-    padding-inline: 12px;
   }
 }
 @media (max-width: 479px) {
   .booking-form--banner {
     grid-template-columns: minmax(0, 1fr);
   }
-  .booking-form--banner .booking-field > span {
+  .booking-form--banner .booking-field > span:first-child {
     display: flex;
   }
 }

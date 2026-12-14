@@ -62,7 +62,7 @@ export function Reviews() {
     >
       <Container>
         <div className="mb-8 border-b border-[#2E3E31] pb-6 sm:mb-10">
-          <p className="mb-4 font-sans text-sm font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
+          <p className="mb-4 font-sans text-[16px] font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
             {landingPageData.reviews.tag}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -137,7 +137,7 @@ export function Reviews() {
 
                   <blockquote
                     id={`review-${idx}`}
-                    className="mt-1 font-sans text-base leading-relaxed text-[#374238]"
+                    className="mt-1 font-sans text-[18px] leading-relaxed text-[#374238]"
                   >
                     {review.quote}
                   </blockquote>

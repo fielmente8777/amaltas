@@ -24,7 +24,7 @@ export const Faqs: React.FC = () => {
           {/* Left Column: Heading & CTAs */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-4">
-              <p className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
+              <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
                 {landingPageData.faqs.tag}
               </p>
 
@@ -66,7 +66,7 @@ export const Faqs: React.FC = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pb-3.5 sm:pb-5 pr-2 sm:pr-4 text-base text-[#374238] font-sans font-normal leading-relaxed">
+                        <p className="pb-3.5 sm:pb-5 pr-2 sm:pr-4 text-[18px] text-[#374238] font-sans font-normal leading-relaxed">
                           {item.a}
                         </p>
                       </div>

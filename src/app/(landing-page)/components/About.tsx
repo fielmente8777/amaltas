@@ -28,7 +28,7 @@ export const About = () => (
       {/* Right Side: Heading + Description + Buttons */}
       <div className="space-y-5 sm:space-y-6">
         <div className="space-y-4">
-          <p className="text-sm tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-sans">
+          <p className="text-[16px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-sans">
             {landingPageData.about.tag}
           </p>
           <h2 className="heading-h2 text-[#FAF6EE]">
@@ -36,7 +36,7 @@ export const About = () => (
           </h2>
         </div>
 
-        <div className="space-y-4 text-[#C9D1C8] text-base leading-relaxed font-sans">
+        <div className="space-y-4 text-[#C9D1C8] text-[18px] leading-relaxed font-sans">
           {landingPageData.about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

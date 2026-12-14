@@ -72,7 +72,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
               className="heading-h1 text-white"
               dangerouslySetInnerHTML={{ __html: hero.title }}
             />
-            <p className="text-base leading-relaxed text-white font-sans max-w-2xl mx-auto">{hero.description}</p>
+            <p className="text-[18px] leading-relaxed text-white font-sans max-w-2xl mx-auto">{hero.description}</p>
           </div>
         </Container>
       </div>

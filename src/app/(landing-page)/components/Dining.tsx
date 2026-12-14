@@ -49,7 +49,7 @@ export const Dining: React.FC = () => {
       <div className="max_width space-y-6 sm:space-y-8 md:space-y-14">
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <p className="text-sm uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
+          <p className="text-[16px] uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
             {landingPageData.dining.tag}
           </p>
           <h2
@@ -160,7 +160,7 @@ export const Dining: React.FC = () => {
                       {item.title}
                     </h3>
                     <p
-                      className="text-base text-[#C9D1C8] font-sans font-normal leading-relaxed"
+                      className="text-[18px] text-[#C9D1C8] font-sans font-normal leading-relaxed"
                       dangerouslySetInnerHTML={{ __html: item.description }}
                     />
                   </button>

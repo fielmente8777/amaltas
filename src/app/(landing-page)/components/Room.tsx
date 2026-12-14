@@ -126,7 +126,7 @@ const RoomCard: React.FC<RoomItemProps> = ({ room }) => {
       {/* Card Body */}
       <div className="flex flex-col flex-1 p-5 sm:p-6">
         <div>
-          <span className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans block">
+          <span className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans block">
             {room.tag}
           </span>
 
@@ -134,7 +134,7 @@ const RoomCard: React.FC<RoomItemProps> = ({ room }) => {
             {room.title}
           </h3>
 
-          <p className="text-base text-[#374238] leading-relaxed font-sans font-normal mt-2.5">
+          <p className="text-[18px] text-[#374238] leading-relaxed font-sans font-normal mt-2.5">
             {room.description}
           </p>
         </div>
@@ -162,7 +162,7 @@ export const Room: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 w-full">
           <div className="space-y-4">
-            <p className="text-sm uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
+            <p className="text-[16px] uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
               {landingPageData.accommodation.tag}
             </p>
             <h2
@@ -172,7 +172,7 @@ export const Room: React.FC = () => {
           </div>
           <div className="flex lg:justify-end">
             <p
-              className="text-base text-[#C9D1C8] max-w-full lg:max-w-[490px] font-sans leading-relaxed text-left"
+              className="text-[18px] text-[#C9D1C8] max-w-full lg:max-w-[490px] font-sans leading-relaxed text-left"
               dangerouslySetInnerHTML={{ __html: landingPageData.accommodation.subtext }}
             />
           </div>

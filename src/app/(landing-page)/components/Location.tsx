@@ -14,7 +14,7 @@ export const Location: React.FC = () => {
       <div className="max_width space-y-6 sm:space-y-8 md:space-y-10">
         {/* Mobile Header (visible on < lg) */}
         <div className="block lg:hidden space-y-4 text-left">
-          <p className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
+          <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
             {landingPageData.location.tag}
           </p>
           <h2
@@ -29,7 +29,7 @@ export const Location: React.FC = () => {
           {/* Left Side: Desktop Header + Address & Distance Table */}
           <div className="order-2 lg:order-1 lg:col-span-6 space-y-3 sm:space-y-6">
             <div className="hidden lg:block space-y-4">
-              <p className="text-sm uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
+              <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
                 {landingPageData.location.tag}
               </p>
 
@@ -41,7 +41,7 @@ export const Location: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-2 text-base leading-relaxed text-[#374238] font-sans pt-1 lg:pt-0">
+            <div className="flex items-center gap-2 text-[18px] leading-relaxed text-[#374238] font-sans pt-1 lg:pt-0">
               <span className="shrink-0">
                 <LocationPinIcon />
               </span>
@@ -51,7 +51,7 @@ export const Location: React.FC = () => {
             </div>
 
             {/* Distance Matrix Table (No Icons, Clean Horizontal Border Dividers) */}
-            <div className="border-y divide-y border-[#BBAF98] divide-[#BBAF98] text-base font-sans">
+            <div className="border-y divide-y border-[#BBAF98] divide-[#BBAF98] text-[18px] font-sans">
               {landingPageData.location.matrix.map((row, idx) => (
                 <div
                   key={idx}

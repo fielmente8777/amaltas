@@ -1,14 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import useBookingForm from "@/src/hooks/useBookingForm";
+import useClickOutside from "@/src/hooks/useClickOutside";
 import { countries } from "@/src/utils/constent";
 import { IoIosArrowDown } from "react-icons/io";
 import {
   CalendarIcon,
   CallIcon,
+  GuestsIcon,
   MailIcon,
   UserIcon,
   BookingCalenderIcon,
@@ -27,6 +29,20 @@ export default function Form1({ gridView = false }: Form1Props) {
   const id = useId();
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
+  const [isGuestOpen, setIsGuestOpen] = useState(false);
+  const guestRef = useRef<HTMLDivElement>(null);
+  const closeGuestPopover = useCallback(() => setIsGuestOpen(false), []);
+  useClickOutside(guestRef, closeGuestPopover);
+
+  useEffect(() => {
+    if (!isGuestOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsGuestOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isGuestOpen]);
+
   const {
     isSubmitting,
     errors,
@@ -40,8 +56,14 @@ export default function Form1({ gridView = false }: Form1Props) {
     onSubmitSuccess: () => {
       setStartDate(null);
       setEndDate(null);
+      setIsGuestOpen(false);
     },
   });
+  const adults = Number(formData.adults || 2);
+  const childrenCount = Number(formData.children || 0);
+  const guestLabel = `${adults} ${adults === 1 ? "Adult" : "Adults"}${
+    childrenCount > 0 ? `, ${childrenCount} ${childrenCount === 1 ? "Child" : "Children"}` : ""
+  }`;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const dateError = errors.checkIn || errors.checkOut;
@@ -156,6 +178,122 @@ export default function Form1({ gridView = false }: Form1Props) {
           <span id={`${id}-email-error`} className="booking-error" role="alert">
             {errors.email}
           </span>
+        )}
+      </div>
+      <div className="booking-field-group relative" ref={guestRef}>
+        <label className="sr-only" htmlFor={`${id}-guests`}>
+          Guests
+        </label>
+        <button
+          id={`${id}-guests`}
+          type="button"
+          onClick={() => setIsGuestOpen((prev) => !prev)}
+          aria-expanded={isGuestOpen}
+          aria-haspopup="dialog"
+          className="booking-field w-full cursor-pointer text-left"
+        >
+          <span aria-hidden="true">
+            <GuestsIcon />
+          </span>
+          <span className="min-w-0 flex-1 truncate text-[#4d4d4d] text-base">
+            {guestLabel}
+          </span>
+          <IoIosArrowDown
+            aria-hidden="true"
+            className={`shrink-0 text-xs text-[#4d4d4d] transition-transform duration-200 ${
+              isGuestOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {isGuestOpen && (
+          <div
+            role="dialog"
+            aria-label="Select guests"
+            className="absolute left-0 top-full z-[1000] mt-2 w-full min-w-[260px] rounded-2xl border border-black/10 bg-white p-5 text-[#131C15] shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="font-sans text-base font-semibold text-[#131C15]">
+                  Adults
+                </p>
+                <p className="font-sans text-xs text-[#6B635E]">Ages 13+</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFieldValue("adults", String(Math.max(1, adults - 1)))
+                  }
+                  disabled={adults <= 1}
+                  aria-label="Decrease adults"
+                  className="flex size-8 items-center justify-center rounded-full border border-[#131C15]/25 text-base font-medium text-[#131C15] transition-colors hover:border-[#131C15] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <span className="w-5 text-center font-sans text-base font-semibold text-[#131C15]">
+                  {adults}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFieldValue("adults", String(Math.min(20, adults + 1)))
+                  }
+                  disabled={adults >= 20}
+                  aria-label="Increase adults"
+                  className="flex size-8 items-center justify-center rounded-full border border-[#131C15]/25 text-base font-medium text-[#131C15] transition-colors hover:border-[#131C15] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div className="my-4 border-b border-[#131C15]/15" />
+
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="font-sans text-base font-semibold text-[#131C15]">
+                  Children
+                </p>
+                <p className="font-sans text-xs text-[#6B635E]">Ages 0–12</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFieldValue("children", String(Math.max(0, childrenCount - 1)))
+                  }
+                  disabled={childrenCount <= 0}
+                  aria-label="Decrease children"
+                  className="flex size-8 items-center justify-center rounded-full border border-[#131C15]/25 text-base font-medium text-[#131C15] transition-colors hover:border-[#131C15] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <span className="w-5 text-center font-sans text-base font-semibold text-[#131C15]">
+                  {childrenCount}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFieldValue("children", String(Math.min(10, childrenCount + 1)))
+                  }
+                  disabled={childrenCount >= 10}
+                  aria-label="Increase children"
+                  className="flex size-8 items-center justify-center rounded-full border border-[#131C15]/25 text-base font-medium text-[#131C15] transition-colors hover:border-[#131C15] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsGuestOpen(false)}
+              className="mt-5 w-full cursor-pointer rounded-2xl bg-[#E8BD3A] py-2.5 font-sans text-sm font-semibold text-[#131C15] transition-colors hover:bg-[#d6ac2e]"
+            >
+              Done
+            </button>
+          </div>
         )}
       </div>
       <div className="booking-field-group">
