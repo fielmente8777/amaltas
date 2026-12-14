@@ -12,7 +12,7 @@ export const LandingFooter: React.FC = () => {
     <footer className="w-full font-sans max_screen_width">
       {/* Dark Green Booking Form Banner Strip Above Footer */}
       <div id="booking-form" className="w-full bg-[#131C15] py-8 sm:py-10 md:py-12 border-b border-[#E8BD3A]/30">
-        <div className="max_width">
+        <div className="max_width !max-w-[1440px] xl:!px-6">
           <div className="flex flex-col text-left">
             <BookingFormCard benefits={landingPageData.hero.benefits} />
           </div>
