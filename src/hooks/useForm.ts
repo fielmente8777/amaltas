@@ -36,15 +36,15 @@ interface FormErrors {
 
 // Define the expected API payload type
 interface ApiPayload {
-  Domain: string;
-  Name: string;
+  domain: string;
+  name: string;
   email?: string;
-  Contact: string;
+  phone: string;
   check_in?: string;
   check_out?: string;
-  Description: string;
-  created_from: string;
-  source_url: string;
+  message: string;
+  source: string;
+  sourceUrl: string;
   guests?: string;
   hId?: string;
   [key: string]: string | number | boolean | undefined;
@@ -98,16 +98,16 @@ const getDefaultInitialData = (): BaseFormData => ({
 
 // Default transform function
 const defaultTransform = <T extends BaseFormData>(data: T): ApiPayload => ({
-  Domain: contact.formDomain,
-  Name: data.name,
+  domain: contact.formDomain,
+  name: data.name,
   email: data.email,
-  Contact: data.countryCode + data.phone,
-  check_in: data.checkIn,
-  check_out: data.checkOut,
-  Description: buildDescription(data),
-  created_from: data.createdFrom || "webform",
-  source_url: window.location.href,
-  hId: contact.formHid,
+  phone: data.countryCode + data.phone,
+  checkIn: data.checkIn,
+  checkOut: data.checkOut,
+  message: buildDescription(data),
+  source: data.createdFrom || "webform",
+  sourceUrl: window.location.href,
+  hid: contact.formHid,
 });
 
 // Helper function to build description
@@ -387,26 +387,26 @@ export const useForm = <T extends BaseFormData = BaseFormData>({
         const payload = transformData
           ? transformData(formData)
           : {
-              Domain: contact.formDomain,
-              Name: formData.name,
+              domain: contact.formDomain,
+              name: formData.name,
               email: formData.email,
-              Contact: formData.countryCode + formData.phone,
-              check_in: formData.checkIn,
-              check_out: formData.checkOut,
-              Description: getDescription(),
-              created_from: formData.createdFrom || createdFrom,
-              source_url: window.location.href,
-              hId: formHid || contact.formHid,
+              phone: formData.countryCode + formData.phone,
+              checkIn: formData.checkIn,
+              checkOut: formData.checkOut,
+              message: getDescription(),
+              source: formData.createdFrom || createdFrom,
+              sourceUrl: window.location.href,
+              hid: formHid || contact.formHid,
             };
 
         const { data } = await axios.post<{
-          Status: boolean;
+          success: boolean;
           message?: string;
-        }>("https://nexon.eazotel.com/eazotel/addcontacts", payload, {
+        }>("https://gn.eazotel.com/api/v1/public/leads", payload, {
           headers: { "Content-Type": "application/json" },
         });
 
-        if (data.Status) {
+        if (data.success) {
           setSubmitSuccess(true);
           resetForm();
 
