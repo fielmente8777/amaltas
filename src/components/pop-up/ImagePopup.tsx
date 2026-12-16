@@ -86,13 +86,19 @@ const ImagePopup = () => {
         aria-hidden="true"
       />
 
-      <div className="relative w-full h-[100dvh] flex flex-col items-center justify-center gap-3 sm:gap-4 md:gap-6 p-2 sm:p-4">
+      <div
+        onClick={closeGallery}
+        className="relative w-full h-[100dvh] flex flex-col items-center justify-center gap-3 sm:gap-4 md:gap-6 p-2 sm:p-4"
+      >
 
         {/* Close Button */}
         <button
-          onClick={closeGallery}
+          onClick={(e) => {
+            e.stopPropagation();
+            closeGallery();
+          }}
           aria-label="Close gallery"
-          className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 text-white
+          className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 cursor-pointer text-white
             bg-black/40 hover:bg-black/70 active:scale-95
             rounded-full p-2 sm:p-2.5
             transition-all duration-200"
@@ -102,9 +108,12 @@ const ImagePopup = () => {
 
         {/* Image Counter */}
         {hasMultiple && (
-          <span className="absolute top-3 left-3 sm:top-5 sm:left-5 z-50
+          <span
+            onClick={(e) => e.stopPropagation()}
+            className="absolute top-3 left-3 sm:top-5 sm:left-5 z-50
             text-white/80 text-xs sm:text-sm font-medium
-            bg-black/40 rounded-full px-3 py-1">
+            bg-black/40 rounded-full px-3 py-1"
+          >
             {imageCurrentIndex + 1} / {passImagesArray.length}
           </span>
         )}
@@ -115,9 +124,12 @@ const ImagePopup = () => {
           {/* Prev Button */}
           {hasMultiple && (
             <button
-              onClick={handlePrev}
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrev();
+              }}
               aria-label="Previous image"
-              className="absolute left-1 sm:left-3 md:left-5 z-50 text-white
+              className="absolute left-1 sm:left-3 md:left-5 z-50 cursor-pointer text-white
                 bg-black/40 hover:bg-black/70 active:scale-95
                 rounded-full p-2 sm:p-3
                 transition-all duration-200 touch-manipulation"
@@ -127,29 +139,29 @@ const ImagePopup = () => {
           )}
 
           {/* Image Container */}
-          <div
-            className="group/popup-img relative w-full h-full max-w-6xl rounded-2xl overflow-hidden
-              shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {passImagesArray[imageCurrentIndex] && (
-              <Image
-                src={passImagesArray[imageCurrentIndex]}
-                alt={`Gallery Image ${imageCurrentIndex + 1}`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 80vw"
-                priority
-                className="object-contain transition-transform duration-700 ease-out group-hover/popup-img:scale-105"
-              />
-            )}
-          </div>
+          {passImagesArray[imageCurrentIndex] && (
+            <Image
+              src={passImagesArray[imageCurrentIndex]}
+              alt={`Gallery Image ${imageCurrentIndex + 1}`}
+              width={0}
+              height={0}
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 85vw, 75vw"
+              priority
+              style={{ width: "auto", height: "auto" }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl transition-transform duration-700 ease-out hover:scale-105"
+            />
+          )}
 
           {/* Next Button */}
           {hasMultiple && (
             <button
-              onClick={handleNext}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNext();
+              }}
               aria-label="Next image"
-              className="absolute right-1 sm:right-3 md:right-5 z-50 text-white
+              className="absolute right-1 sm:right-3 md:right-5 z-50 cursor-pointer text-white
                 bg-black/40 hover:bg-black/70 active:scale-95
                 rounded-full p-2 sm:p-3
                 transition-all duration-200 touch-manipulation"
@@ -165,7 +177,7 @@ const ImagePopup = () => {
             className="relative z-10 flex gap-2 sm:gap-3
               overflow-x-auto
               max-w-[calc(100vw-1rem)] sm:max-w-[85vw] md:max-w-3xl
-              px-2 pb-1
+              px-2 py-2 sm:py-2.5
               scrollbar-none"
             style={{ scrollbarWidth: "none" }}
             onClick={(e) => e.stopPropagation()}

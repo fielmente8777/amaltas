@@ -11,7 +11,7 @@ export const LandingFooter: React.FC = () => {
   return (
     <footer className="w-full font-sans max_screen_width">
       {/* Dark Green Booking Form Banner Strip Above Footer */}
-      <div id="booking-form" className="w-full bg-[#131C15] py-8 sm:py-10 md:py-12 border-b border-[#E8BD3A]/30">
+      <div id="booking-form" className="w-full bg-[#131C15] py-5 sm:py-10 md:py-12 border-b border-[#E8BD3A]/30">
         <div className="max_width !max-w-[1440px] xl:!px-6">
           <div className="flex flex-col text-left">
             <BookingFormCard benefits={landingPageData.hero.benefits} />
@@ -21,7 +21,7 @@ export const LandingFooter: React.FC = () => {
 
       {/* Main Footer Info (Height: Hug 294px, Width: 1440px max, Background: #EADCC0) */}
       <div className="w-full bg-[#EADCC0] border-t border-[#BBAF98]">
-        <div className="max_width py-8 sm:py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 font-sans">
+        <div className="max_width py-6 sm:py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-8 font-sans">
           {/* Column 1: Logo (Width: 149px, Height: 160px) */}
           <div className="flex items-center">
             <div className="relative w-[120px] h-[130px] sm:w-[149px] sm:h-[160px] rounded-2xl overflow-hidden shrink-0">

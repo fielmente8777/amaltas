@@ -124,23 +124,23 @@ const RoomCard: React.FC<RoomItemProps> = ({ room }) => {
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-col flex-1 p-5 sm:p-6">
+      <div className="flex flex-col flex-1 p-4 sm:p-6">
         <div>
           <span className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans block">
             {room.tag}
           </span>
 
-          <h3 className="font-display text-xl sm:text-2xl leading-snug font-normal text-[#131C15] mt-4">
+          <h3 className="font-display text-xl sm:text-2xl leading-snug font-normal text-[#131C15] mt-2.5 sm:mt-4">
             {room.title}
           </h3>
 
-          <p className="text-[18px] text-[#374238] leading-relaxed font-sans font-normal mt-2.5">
+          <p className="text-[18px] text-[#374238] leading-relaxed font-sans font-normal mt-1.5 sm:mt-2.5">
             {room.description}
           </p>
         </div>
 
         {/* Feature Tags */}
-        <div className="flex flex-wrap gap-2 mt-auto pt-4">
+        <div className="flex flex-wrap gap-2 mt-auto pt-3 sm:pt-4">
           {room.features.map((feat, idx) => (
             <span
               key={idx}
@@ -158,10 +158,10 @@ const RoomCard: React.FC<RoomItemProps> = ({ room }) => {
 export const Room: React.FC = () => {
   return (
     <Section className="w-full bg-[#131C15] py-8 sm:py-12 md:py-20 border-b border-[#2B3B2E]">
-      <div className="max_width space-y-6 sm:space-y-10 md:space-y-14">
+      <div className="max_width space-y-5 sm:space-y-10 md:space-y-14">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 w-full">
-          <div className="space-y-4">
+          <div className="space-y-2 sm:space-y-4">
             <p className="text-[16px] uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
               {landingPageData.accommodation.tag}
             </p>
@@ -179,7 +179,7 @@ export const Room: React.FC = () => {
         </div>
 
         {/* Centered 3-Column Rooms Layout (3 on row 1, 2 centered on row 2) */}
-        <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-7">
+        <div className="flex flex-wrap justify-center items-stretch gap-5 sm:gap-7">
           {landingPageData.accommodation.rooms.map((room) => (
             <RoomCard key={room.id} room={room} />
           ))}

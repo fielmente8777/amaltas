@@ -21,7 +21,7 @@ export const landingPageData = {
     { title: "FOREST VIEWS" },
     { title: "SLOW LIVING" },
     { title: "BONFIRE NIGHTS" },
-    { title: "JUNGLE-BOUND" },
+    { title: "JUNGLE BOUND" },
     { title: "PRIVATE POOL" },
   ],
   about: {
@@ -58,11 +58,11 @@ export const landingPageData = {
       },
       {
         id: "room-02",
-        tag: "ROOM 02 · JUNGLE-FACING WINDOW",
+        tag: "ROOM 02 · JUNGLE FACING WINDOW",
         title: "Durgadevi Room",
         description:
           "Named for the zone beyond the river. One wide window frames the jungle, no screen competes with it.",
-        features: ["King bed", "Jungle-facing window", "Reading corner"],
+        features: ["King bed", "Jungle facing window", "Reading corner"],
         image: "/rooms/du-room1.jpg",
         images: [
           "/rooms/du-room1.jpg",
@@ -108,7 +108,7 @@ export const landingPageData = {
         tag: "ROOM 05 · GARDEN PATIO",
         title: "Jhirna Room",
         description:
-          "Ground-level suite opening directly onto lush private garden space, ideal for quiet reading and tea.",
+          "Ground level suite opening directly onto lush private garden space, ideal for quiet reading and tea.",
         features: ["King bed", "Garden patio", "Private entrance"],
         image: "/rooms/j-room.jpeg",
         images: ["/rooms/j-room.jpeg", "/rooms/j-room3.jpeg"],
@@ -166,7 +166,7 @@ export const landingPageData = {
       {
         title: "The Dining Room",
         description:
-          'Twelve seats, one long table, Kumaoni-leaning home<br class="hidden lg:inline" /> cooking.',
+          'Twelve seats, one long table, Kumaoni leaning home<br class="hidden lg:inline" /> cooking.',
       },
       {
         title: "Couple's Private Dining",
@@ -219,7 +219,9 @@ export const landingPageData = {
   },
   location: {
     tag: "LOCATION",
-    heading: "Close to Jim Corbett Safari Gates – Dhela & Jhirna Zones",
+    heading: "Close to Jim Corbett Safari Gates, Dhela & Jhirna Zones",
+    description:
+      "Set on Dhela Road in Himmatpur Dotiyal, far from town traffic, yet close to Corbett's year round safari gates.",
     // heading: "Close To The Gate, Far From The Noise.",
     address:
       "Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand",
@@ -228,7 +230,7 @@ export const landingPageData = {
       { place: "Ramnagar railway station", distance: "≈ 12 km" },
       { place: "Garjiya Devi temple", distance: "≈ 10 km" },
       { place: "Pantnagar airport", distance: "≈ 80 km" },
-      { place: "Delhi", distance: "≈ 250 km · 5.5 hrs" },
+      { place: "Delhi", distance: "≈ 250 km" },
     ],
     video: {
       src: "/location-video.mp4",
@@ -244,11 +246,11 @@ export const landingPageData = {
     items: [
       {
         q: "Where exactly is The Amaltas Villa?",
-        a: "The Amaltas Villa is located in Himmatpur Dotiyal on Dhela Road, Ramnagar, Jim Corbett, Uttarakhand — right near the Dhela Safari Gate.",
+        a: "The Amaltas Villa is located in Himmatpur Dotiyal on Dhela Road, Ramnagar, Jim Corbett, Uttarakhand, right near the Dhela Safari Gate.",
       },
       {
         q: "Is parking available?",
-        a: "Yes, we offer secure private parking on-site for all our guests free of charge.",
+        a: "Yes, we offer secure private parking on site for all our guests free of charge.",
       },
       {
         q: "Can we book the whole property?",
@@ -256,7 +258,7 @@ export const landingPageData = {
       },
       {
         q: "What about food?",
-        a: "We feature Kumaoni-leaning home-style cooking prepared with fresh local ingredients, including wild breakfasts and private bonfire dinners.",
+        a: "We feature Kumaoni leaning home style cooking prepared with fresh local ingredients, including wild breakfasts and private bonfire dinners.",
       },
       {
         q: "How do I confirm a booking?",

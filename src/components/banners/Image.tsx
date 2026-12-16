@@ -25,7 +25,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
     <Section
       defaultPadding={false}
       reveal={false}
-      className="group/banner relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden"
+      className="group/banner relative w-full h-[520px] sm:h-[680px] lg:h-[800px] overflow-hidden"
     >
       {/* BACKGROUND IMAGE SLIDER WITH AUTOPLAY */}
       <SwiperCarousel
@@ -59,7 +59,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       />
 
       {/* OVERLAY & TEXT CONTENT */}
-      <div className="absolute inset-0 z-20 flex items-center pb-16 pt-28 pointer-events-none">
+      <div className="absolute inset-0 z-20 flex items-center pb-10 pt-16 sm:pb-16 sm:pt-28 pointer-events-none">
         <Container>
           <div className="space-y-4 w-full text-center max-w-4xl mx-auto">
             {/* TAG BADGE */}
@@ -79,7 +79,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
 
       {/* Pagination dots */}
       {hero.images.length > 1 && (
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-1" role="group" aria-label="Hero slides">
+        <div className="absolute bottom-14 sm:bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-1" role="group" aria-label="Hero slides">
           {hero.images.map((image, index) => (
             <button
               key={`${image}-${index}`}

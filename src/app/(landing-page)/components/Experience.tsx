@@ -19,7 +19,7 @@ export const Experience: React.FC = () => {
   return (
     <Section className="w-full bg-[#EADCC0] py-8 sm:py-12 md:py-20 border-b border-[#BBAF98]">
       {/* Section Header */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto px-4 sm:px-6 mb-4 sm:mb-8 md:mb-12">
+      <div className="text-center space-y-2 sm:space-y-4 max-w-3xl mx-auto px-4 sm:px-6 mb-4 sm:mb-8 md:mb-12">
         <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
           {landingPageData.experience.tag}
         </p>
@@ -55,7 +55,7 @@ export const Experience: React.FC = () => {
               href={contact.WhatsappCta}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block h-[430px] sm:h-[500px] lg:h-[580px] w-full rounded-2xl overflow-hidden cursor-pointer"
+              className="group relative block h-[360px] sm:h-[500px] lg:h-[580px] w-full rounded-2xl overflow-hidden cursor-pointer"
             >
               <Image
                 src={card.image}
@@ -101,7 +101,7 @@ export const Experience: React.FC = () => {
       {/* Pagination Dots */}
       {landingPageData.experience.cards.length > 1 && (
         <div
-          className="mt-4 flex items-center justify-center gap-1.5"
+          className="mt-3 sm:mt-4 flex items-center justify-center gap-1.5"
           role="group"
           aria-label="Experience slides"
         >
@@ -128,7 +128,7 @@ export const Experience: React.FC = () => {
       )}
 
       {/* Global Section CTAs */}
-      <div className="flex justify-center pt-5 sm:pt-8 px-4 sm:px-6">
+      <div className="flex justify-center pt-4 sm:pt-8 px-4 sm:px-6">
         <SectionActionButtons section="Experiences" />
       </div>
     </Section>

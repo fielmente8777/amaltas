@@ -366,8 +366,8 @@ html {
 }
 
 @media (max-width: 767px) {
-  .booking-field { min-height: 58px; padding-inline: 12px; border-radius: 16px; gap: 7px; }
-  .booking-submit { min-height: 56px; border-radius: 16px; }
+  .booking-field { min-height: 48px; padding-inline: 12px; border-radius: 14px; gap: 7px; }
+  .booking-submit { min-height: 48px; border-radius: 14px; }
 }
 
 /* Gallery and guest review carousels shared with the Destinn Dhela design. */
@@ -388,6 +388,14 @@ html {
 }
 .gallery-carousel .swiper-slide-active > div {
   opacity: 1;
+  pointer-events: auto;
+}
+.gallery-carousel .gallery-zoom-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-carousel .swiper-slide-active .gallery-zoom-btn {
+  opacity: 0.9;
   pointer-events: auto;
 }
 @media (min-width: 640px) {
@@ -455,6 +463,7 @@ html {
   .gallery-control--next { right: 10%; }
 }
 @media (max-width: 639px) {
+  .gallery-carousel { padding-block: 6px; }
   .gallery-control--prev { left: 8px; }
   .gallery-control--next { right: 8px; }
 }

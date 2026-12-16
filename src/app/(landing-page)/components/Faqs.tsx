@@ -20,10 +20,10 @@ export const Faqs: React.FC = () => {
       className="w-full bg-[#EADCC0] py-8 sm:py-12 md:py-24 border-b border-[#BBAF98] relative z-10"
     >
       <div className="max_width">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-16 items-start">
           {/* Left Column: Heading & CTAs */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+            <div className="space-y-2 sm:space-y-4">
               <p className="text-[16px] uppercase tracking-[2.3px] text-[#8F6226] font-medium font-sans">
                 {landingPageData.faqs.tag}
               </p>
@@ -77,7 +77,7 @@ export const Faqs: React.FC = () => {
             </div>
 
             {/* Mobile CTAs (Positioned below accordion on mobile) */}
-            <SectionActionButtons section="FAQs" className="flex lg:hidden pt-6 w-full" />
+            <SectionActionButtons section="FAQs" className="flex lg:hidden pt-4 sm:pt-6 w-full" />
           </div>
         </div>
       </div>

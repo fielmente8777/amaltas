@@ -46,9 +46,9 @@ export const Dining: React.FC = () => {
 
   return (
     <Section className="w-full bg-[#131C15] py-8 sm:py-12 md:py-24 border-b border-[#2B3B2E]">
-      <div className="max_width space-y-6 sm:space-y-8 md:space-y-14">
+      <div className="max_width space-y-5 sm:space-y-8 md:space-y-14">
         {/* Section Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        <div className="text-center space-y-2 sm:space-y-4 max-w-3xl mx-auto">
           <p className="text-[16px] uppercase tracking-[2.3px] text-[#E8BD3A] font-medium font-sans">
             {landingPageData.dining.tag}
           </p>
@@ -59,7 +59,7 @@ export const Dining: React.FC = () => {
         </div>
 
         {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-[40px] items-center max-w-[1320px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-[40px] items-center max-w-[1320px] mx-auto">
           {/* Left Side Image Slider (Cleanly Aligned, No Background Offset Border) */}
           <div className="lg:col-span-7 flex items-center justify-center lg:justify-start">
             <div className="group/dining relative w-full max-w-[770.67px] h-[260px] sm:h-[400px] lg:h-[517.65px] rounded-2xl overflow-hidden shadow-lg">
